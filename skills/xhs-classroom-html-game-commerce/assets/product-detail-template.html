@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>课堂玩点啥｜商品功能详情副图母版（与首图同源晴空插画底 1242×1660）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1242px;
+    height: 1660px;
+    overflow: hidden;
+    font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #87cefa;
+    color: #14354c;
+  }
+
+  /* 1. 画布：默认加载与首图同源的 3:4 晴空校园插画底图（零违和感，支持 bgImage 替换定制底图） */
+  .canvas {
+    position: relative;
+    width: 1242px;
+    height: 1660px;
+    padding: 28px 34px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden;
+    background-image: url("./bg-detail-campus-3x4.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% 100%;
+  }
+
+  /* 可选极淡主题氛围叠层：保持晴空插画底完整统一，仅作轻微冷暖倾向微调 */
+  .canvas.theme-green {
+    background-image:
+      linear-gradient(180deg, rgba(226, 252, 232, 0.14) 0%, rgba(255, 255, 255, 0) 45%, rgba(220, 248, 224, 0.14) 100%),
+      url("./bg-detail-campus-3x4.jpg");
+  }
+  .canvas.theme-yellow {
+    background-image:
+      linear-gradient(180deg, rgba(255, 245, 200, 0.16) 0%, rgba(255, 255, 255, 0) 45%, rgba(255, 244, 204, 0.12) 100%),
+      url("./bg-detail-campus-3x4.jpg");
+  }
+
+  /* compare 布局采用全宽优先紧凑边距，让上下两张 16:9 截图撑到最大宽度（近全宽且零左右白边） */
+  .canvas.mode-compare {
+    padding: 22px 28px 24px;
+    gap: 11px;
+  }
+
+  /* 2. 顶部固定栏：与首图完全一致的云白破框星宝角标 + 暖黄微立体页签 */
+  .top-bar {
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .canvas.mode-compare .top-bar {
+    height: 50px;
+  }
+  .brand-badge {
+    position: relative;
+    height: 52px;
+    padding: 0 24px 0 66px;
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid rgba(255, 255, 255, 0.98);
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(24, 102, 175, 0.20);
+  }
+  .brand-badge img {
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-4deg);
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(20, 88, 152, 0.22));
+  }
+  .brand-badge span {
+    font-size: 26px;
+    font-weight: 900;
+    color: #183a58;
+    letter-spacing: 1px;
+  }
+
+  .section-pill {
+    height: 52px;
+    padding: 0 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(180deg, #fff6b8 0%, #ffe066 100%);
+    border: 2.5px solid #ffffff;
+    border-radius: 999px;
+    font-size: 25px;
+    font-weight: 900;
+    color: #4a2b00;
+    box-shadow:
+      0 5px 0 #e6b836,
+      0 8px 18px rgba(24, 96, 158, 0.20);
+  }
+
+  /* 3. 主副标题区：配柔白描边高对比大字，在晴空蓝天背景上清晰立体 */
+  .header-block {
+    flex-shrink: 0;
+    text-align: center;
+    padding: 0 8px;
+  }
+  .main-title {
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #10324d;
+    letter-spacing: 1px;
+    text-shadow:
+      0 3px 0 rgba(255, 255, 255, 0.92),
+      0 0 14px rgba(255, 255, 255, 0.85);
+  }
+  .canvas.mode-compare .main-title {
+    font-size: 56px;
+  }
+  .main-title mark {
+    background: linear-gradient(180deg, transparent 56%, #ffe066 56%, #ffe066 95%, transparent 95%);
+    color: #0d273d;
+    padding: 0 4px;
+    border-radius: 5px;
+  }
+  .sub-title {
+    margin-top: 8px;
+    font-size: 29px;
+    font-weight: 800;
+    color: #1e4b6c;
+    line-height: 1.28;
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.90);
+  }
+  .canvas.mode-compare .sub-title {
+    margin-top: 5px;
+    font-size: 26px;
+  }
+
+  /* 4. 主体内容舞台 */
+  .stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* 真实软件截图展示卡（白粗圆角边框 + 柔和晴空阴影，零框内多余白边） */
+  .shot-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 24px;
+    padding: 10px;
+    border: 3px solid rgba(255, 255, 255, 0.98);
+    box-shadow:
+      0 12px 28px rgba(20, 88, 150, 0.18),
+      0 4px 0 rgba(148, 204, 245, 0.72);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+  }
+  .shot-frame {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #eaf5fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shot-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #f6fbff;
+  }
+  /* 支持局部高清放大特写裁切（100% 原始像素，零伪造 UI） */
+  .shot-frame.is-zoomed {
+    background: #ffffff;
+  }
+  .shot-frame.is-zoomed img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+  }
+  .shot-placeholder {
+    font-size: 28px;
+    font-weight: 800;
+    color: #567d9c;
+  }
+
+  .shot-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 1px 6px 0;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+  .shot-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #3db86a 0%, #24924c 100%);
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 900;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(36, 146, 76, 0.24);
+  }
+  .shot-tag.tag-blue {
+    background: linear-gradient(180deg, #4daeff 0%, #2585de 100%);
+    box-shadow: 0 3px 8px rgba(37, 133, 222, 0.24);
+  }
+  .shot-tag.tag-yellow {
+    background: linear-gradient(180deg, #ffce44 0%, #eba110 100%);
+    color: #4a2600;
+    box-shadow: 0 3px 8px rgba(235, 161, 16, 0.24);
+  }
+  .shot-desc {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1f3f58;
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ========== 布局 A（推荐）：focus（1 张 16:9 满宽全景大图 + 下方 2 张高清细节特写/关联图） ========== */
+  .layout-focus {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    min-height: 0;
+  }
+  .focus-hero {
+    flex-shrink: 0;
+    width: 100%;
+  }
+  .focus-hero .shot-frame {
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 9;
+  }
+  .focus-hero .shot-frame img {
+    object-fit: contain;
+  }
+  .focus-details {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  .focus-details .shot-card,
+  .grid3-bottom .shot-card {
+    padding: 10px;
+    gap: 7px;
+  }
+  .focus-details .shot-caption,
+  .grid3-bottom .shot-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 1px 4px 0;
+  }
+  .focus-details .shot-tag,
+  .grid3-bottom .shot-tag {
+    font-size: 20px;
+    padding: 4px 14px;
+  }
+  .focus-details .shot-desc,
+  .grid3-bottom .shot-desc {
+    width: 100%;
+    font-size: 22px;
+  }
+
+  /* ========== 布局 B：compare（上下双全景图：严格按真实比例贴合白框，彻底消灭左右白条） ========== */
+  .layout-compare {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+  }
+  .layout-compare .shot-card {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: 9px;
+    gap: 7px;
+  }
+  .layout-compare .shot-frame {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+  }
+  .layout-compare .shot-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .layout-compare .shot-tag {
+    font-size: 21px;
+    padding: 4px 15px;
+  }
+  .layout-compare .shot-desc {
+    font-size: 23px;
+  }
+
+  /* ========== 布局 C：grid3（1 大 2 小拼图） ========== */
+  .layout-grid3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+    min-height: 0;
+  }
+  .layout-grid3 > .shot-card {
+    flex-shrink: 0;
+    width: 100%;
+  }
+  .layout-grid3 > .shot-card .shot-frame {
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 9;
+  }
+  .layout-grid3 > .shot-card .shot-frame img {
+    object-fit: contain;
+  }
+  .grid3-bottom {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  /* ========== 布局 D：single（防空洞升级版：顶部 16:9 满宽大图 + 下方 2×2 详卡填实） ========== */
+  .layout-single {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+  }
+  .layout-single .shot-card {
+    flex-shrink: 0;
+    width: 100%;
+  }
+  .layout-single .shot-frame {
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 9;
+  }
+  .layout-single .shot-frame img {
+    object-fit: contain;
+  }
+  .single-filler {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+    gap: 15px 16px;
+  }
+
+  /* ========== 布局 E：notice（清爽校园公告卡，用于图 7 运行说明与购买须知） ========== */
+  .layout-notice {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    justify-content: center;
+  }
+  .notice-card {
+    background: rgba(255, 254, 248, 0.96);
+    border-radius: 26px;
+    padding: 30px 36px;
+    border: 3px solid #7ec4f8;
+    box-shadow:
+      0 6px 0 rgba(95, 174, 232, 0.36),
+      0 12px 24px rgba(24, 82, 130, 0.12);
+  }
+  .notice-card.highlight {
+    background: #fffbeb;
+    border-color: #f5c644;
+    box-shadow:
+      0 6px 0 rgba(235, 184, 42, 0.38),
+      0 12px 24px rgba(154, 102, 10, 0.12);
+  }
+  .notice-title {
+    font-size: 35px;
+    font-weight: 900;
+    color: #13364f;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .notice-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .notice-list li {
+    font-size: 28px;
+    line-height: 1.44;
+    color: #28465e;
+    padding-left: 32px;
+    position: relative;
+    font-weight: 600;
+  }
+  .notice-list li::before {
+    content: "●";
+    position: absolute;
+    left: 2px;
+    top: 1px;
+    color: #2aa452;
+    font-size: 22px;
+  }
+  .notice-card.highlight .notice-list li::before {
+    color: #e08d00;
+  }
+
+  /* 5. 底部核心亮点卡区：与新版首图完全一致的暖奶油白轻立体描边卡片 */
+  .highlights-row {
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .highlights-row.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .highlight-item {
+    background: rgba(255, 254, 248, 0.96);
+    border-radius: 20px;
+    padding: 16px 18px;
+    border: 3px solid #7ec4f8;
+    box-shadow:
+      0 5px 0 rgba(95, 174, 232, 0.38),
+      0 8px 16px rgba(22, 86, 138, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+  }
+  /* compare 模式下亮点卡保持超紧凑高度，为上方两张 16:9 大图让出最大全宽高度 */
+  .canvas.mode-compare .highlight-item {
+    padding: 11px 15px;
+    gap: 5px;
+    border-radius: 18px;
+  }
+  .highlight-item.accent-green {
+    border-color: #74ce8d;
+    box-shadow:
+      0 5px 0 rgba(78, 184, 110, 0.38),
+      0 8px 16px rgba(22, 102, 58, 0.12);
+  }
+  .highlight-item.accent-yellow {
+    border-color: #f6c94c;
+    box-shadow:
+      0 5px 0 rgba(232, 178, 36, 0.38),
+      0 8px 16px rgba(138, 92, 10, 0.12);
+  }
+  .hl-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .hl-badge {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 900;
+    background: linear-gradient(180deg, #56b3ff 0%, #2c8ee8 100%);
+    color: #ffffff;
+  }
+  .canvas.mode-compare .hl-badge {
+    width: 28px;
+    height: 28px;
+    font-size: 17px;
+  }
+  .highlight-item.accent-green .hl-badge {
+    background: linear-gradient(180deg, #52cc76 0%, #2aa452 100%);
+  }
+  .highlight-item.accent-yellow .hl-badge {
+    background: linear-gradient(180deg, #ffca3a 0%, #eba010 100%);
+    color: #4a2600;
+  }
+  .highlight-item .hl-title {
+    font-size: 29px;
+    font-weight: 900;
+    color: #13364c;
+    line-height: 1.14;
+  }
+  .canvas.mode-compare .highlight-item .hl-title {
+    font-size: 26px;
+  }
+  .highlight-item .hl-desc {
+    font-size: 23px;
+    line-height: 1.32;
+    color: #36556b;
+    font-weight: 700;
+  }
+  .canvas.mode-compare .highlight-item .hl-desc {
+    font-size: 21px;
+    line-height: 1.26;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <!-- 顶部固定品牌小角标与单页主题标签 -->
+    <header class="top-bar">
+      <div class="brand-badge">
+        <img src="./avatar-ketangwandiansha-transparent.png" alt="课堂玩点啥" />
+        <span id="brandName">课堂玩点啥</span>
+      </div>
+      <div class="section-pill" id="sectionTag">02 · 课间背诵与抽词默写</div>
+    </header>
+
+    <!-- 主副标题区 -->
+    <section class="header-block">
+      <h1 class="main-title" id="mainTitle">课间领读 + 抽词默写，<mark>一屏无滚动</mark></h1>
+      <p class="sub-title" id="subTitle">全屏多栏板书清晰不费眼，默写完一键把这批词拉进竞赛</p>
+    </section>
+
+    <!-- 动态内容舞台 -->
+    <main class="stage" id="stage"></main>
+
+    <!-- 底部核心卖点卡 -->
+    <section class="highlights-row" id="highlightsRow"></section>
+  </div>
+
+  <script>
+    /** 默认配置示例（compare 双全景自动严丝合缝贴框，零左右白条） */
+    const DEFAULT_CONFIG = {
+      theme: "blue", // 可选：blue / green / yellow（均基于晴空校园插画底图微调，与首图完全协调）
+      bgImage: "",   // 可选：传入当前商品 AI 生成的专属无字 3:4 氛围底图；留空默认使用 ./bg-detail-campus-3x4.jpg
+      brandName: "课堂玩点啥",
+      sectionTag: "02 · 课间背诵与抽词默写",
+      titleHtml: "课间领读 + 抽词默写，<mark>一屏无滚动</mark>",
+      subtitle: "全屏多栏板书清晰不费眼，默写完一键把这批词拉进竞赛",
+      layout: "compare", // 可选：focus（推荐，1全景+2特写）/ compare / grid3 / single / notice
+      shots: [
+        {
+          src: "",
+          tag: "课间背诵板书",
+          desc: "单屏最多60词按1~4栏铺满，支持打乱词序与词性开关",
+          tagStyle: "green"
+        },
+        {
+          src: "",
+          tag: "抽词默写黑板",
+          desc: "随机抽10/15/20词，点单行原地核对或一键全显",
+          tagStyle: "blue"
+        }
+      ],
+      highlights: [
+        { title: "无滚动满屏", desc: "告别上下翻页，后排学生也能看清" },
+        { title: "双向抽测", desc: "看中文写英文 / 看英文写中文随心切" },
+        { title: "一键开赛", desc: "背完默完直接用当前词批进赛场巩固" }
+      ],
+      notices: []
+    };
+
+    /**
+     * 精准贴合 compare 卡片宽度与截图实际宽高比，彻底消除卡片内部左右空白带，
+     * 并同步对齐底部亮点卡行宽度，保证上下边缘垂直一条线。
+     * @param {HTMLElement} card 卡片元素
+     * @param {number} ratio 图片宽高比（默认 16/9）
+     */
+    function fitCompareCardWidth(card, ratio) {
+      const stage = document.getElementById("stage");
+      const frame = card.querySelector(".shot-frame");
+      if (!stage || !frame) return;
+      const frameHeight = frame.clientHeight;
+      const maxCardWidth = stage.clientWidth;
+      if (frameHeight <= 0 || maxCardWidth <= 0) return;
+
+      // 卡片左右边框(6px) + 左右内边距(18px) = 24px
+      const targetWidth = Math.min(maxCardWidth, Math.round(frameHeight * ratio) + 24);
+      card.style.width = `${targetWidth}px`;
+      syncCompareRowAlignment();
+    }
+
+    /** 同步 compare 模式下底部亮点卡宽度，使其左右边缘与上方截图白框严格垂直对齐 */
+    function syncCompareRowAlignment() {
+      const stage = document.getElementById("stage");
+      const hlRow = document.getElementById("highlightsRow");
+      if (!stage || !hlRow || !stage.classList.contains("layout-compare")) return;
+      const widths = Array.from(stage.querySelectorAll(".shot-card"))
+        .map((c) => parseFloat(c.style.width) || c.offsetWidth)
+        .filter((w) => w > 0);
+      if (widths.length > 0) {
+        // 取与截图卡一致的统一列宽（多图取最大以保持视觉最稳）
+        hlRow.style.width = `${Math.round(Math.max(...widths))}px`;
+      }
+    }
+
+    /**
+     * 创建真实截图展示卡片（支持原始完整图与局部高清放大裁切 crop: { scale, x, y }）
+     * @param {Record<string, any>} shot 截图配置
+     * @param {boolean} isCompare 是否处于 compare 上下双图布局
+     */
+    function createShotCard(shot, isCompare = false) {
+      const card = document.createElement("div");
+      card.className = "shot-card";
+
+      const frame = document.createElement("div");
+      frame.className = "shot-frame";
+
+      if (shot && shot.src) {
+        const img = document.createElement("img");
+        img.src = shot.src;
+        img.alt = shot.desc || shot.tag || "真实软件运行截图";
+
+        // 若传入局部放大参数 crop: { scale: 2.2, x: 20, y: 78 }，直接高清放大展示原图细节
+        if (shot.crop && Number(shot.crop.scale) > 1) {
+          frame.classList.add("is-zoomed");
+          const x = Number(shot.crop.x ?? 50);
+          const y = Number(shot.crop.y ?? 50);
+          const scale = Number(shot.crop.scale);
+          img.style.objectPosition = `${x}% ${y}%`;
+          img.style.transformOrigin = `${x}% ${y}%`;
+          img.style.transform = `scale(${scale})`;
+        } else if (isCompare) {
+          // compare 模式下图片加载完成后按真实比例严丝合缝贴合白框，彻底杜绝框内左右白边
+          const applyFit = () => {
+            const ratio = img.naturalWidth > 0 && img.naturalHeight > 0
+              ? img.naturalWidth / img.naturalHeight
+              : 16 / 9;
+            fitCompareCardWidth(card, ratio);
+          };
+          img.addEventListener("load", applyFit);
+          if (img.complete && img.naturalWidth > 0) {
+            requestAnimationFrame(applyFit);
+          }
+        }
+        frame.appendChild(img);
+      } else {
+        const ph = document.createElement("div");
+        ph.className = "shot-placeholder";
+        ph.textContent = shot?.placeholder || "请传入原始高清实机截图（16:9）";
+        frame.appendChild(ph);
+        if (isCompare) {
+          requestAnimationFrame(() => fitCompareCardWidth(card, 16 / 9));
+        }
+      }
+      card.appendChild(frame);
+
+      if (shot && (shot.tag || shot.desc)) {
+        const cap = document.createElement("div");
+        cap.className = "shot-caption";
+        if (shot.tag) {
+          const tagEl = document.createElement("span");
+          const styleClass = shot.tagStyle === "blue" ? " tag-blue" : shot.tagStyle === "yellow" ? " tag-yellow" : "";
+          tagEl.className = "shot-tag" + styleClass;
+          tagEl.textContent = shot.tag;
+          cap.appendChild(tagEl);
+        }
+        if (shot.desc) {
+          const descEl = document.createElement("span");
+          descEl.className = "shot-desc";
+          descEl.textContent = shot.desc;
+          cap.appendChild(descEl);
+        }
+        card.appendChild(cap);
+      }
+      return card;
+    }
+
+    /**
+     * 创建与首图同款的暖奶油白轻立体亮点卡片
+     * @param {{badge?: string, title: string, desc: string, accent?: string}} item 亮点内容
+     * @param {number} idx 序号
+     */
+    function createHighlightCard(item, idx) {
+      const accents = ["blue", "green", "yellow", "blue"];
+      const accent = item.accent || accents[idx % accents.length];
+      const accentClass = accent === "blue" ? "" : ` accent-${accent}`;
+
+      const el = document.createElement("div");
+      el.className = "highlight-item" + accentClass;
+
+      const head = document.createElement("div");
+      head.className = "hl-head";
+
+      const badge = document.createElement("span");
+      badge.className = "hl-badge";
+      badge.textContent = item.badge || String(idx + 1);
+
+      const title = document.createElement("div");
+      title.className = "hl-title";
+      title.textContent = item.title || "";
+
+      const desc = document.createElement("div");
+      desc.className = "hl-desc";
+      desc.textContent = item.desc || "";
+
+      head.appendChild(badge);
+      head.appendChild(title);
+      el.appendChild(head);
+      el.appendChild(desc);
+      return el;
+    }
+
+    /** 将配置渲染到副图画布（支持 capture-html.mjs 通过 injectConfig 动态注入） */
+    window.applyTemplateConfig = function applyTemplateConfig(userCfg = {}) {
+      const cfg = { ...DEFAULT_CONFIG, ...userCfg };
+      const canvas = document.getElementById("canvas");
+
+      const classes = ["canvas"];
+      if (cfg.theme && cfg.theme !== "blue") classes.push(`theme-${cfg.theme}`);
+      if (cfg.layout === "compare") classes.push("mode-compare");
+      canvas.className = classes.join(" ");
+
+      // 默认使用与首图同源的 ./bg-detail-campus-3x4.jpg；传入 bgImage 可替换为商品定制无字插画底图
+      if (cfg.bgImage) {
+        canvas.style.backgroundImage = `url("${String(cfg.bgImage).replace(/"/g, '\\"')}")`;
+        canvas.style.backgroundSize = "100% 100%";
+        canvas.style.backgroundPosition = "center center";
+        canvas.style.backgroundRepeat = "no-repeat";
+      } else {
+        canvas.style.backgroundImage = "";
+      }
+
+      document.getElementById("brandName").textContent = cfg.brandName || "课堂玩点啥";
+      document.getElementById("sectionTag").textContent = cfg.sectionTag || "";
+      document.getElementById("mainTitle").innerHTML = cfg.titleHtml || cfg.title || "";
+      const subEl = document.getElementById("subTitle");
+      subEl.textContent = cfg.subtitle || "";
+      subEl.style.display = cfg.subtitle ? "block" : "none";
+
+      const stage = document.getElementById("stage");
+      const hlRow = document.getElementById("highlightsRow");
+      stage.innerHTML = "";
+      stage.className = "stage";
+      hlRow.innerHTML = "";
+      hlRow.style.width = "";
+
+      const shots = Array.isArray(cfg.shots) ? cfg.shots : [];
+      const highlights = Array.isArray(cfg.highlights) ? cfg.highlights : [];
+      let renderBottomHighlights = true;
+
+      if (cfg.layout === "notice") {
+        stage.classList.add("layout-notice");
+        (cfg.notices || []).forEach((block) => {
+          const box = document.createElement("div");
+          box.className = "notice-card" + (block.highlight ? " highlight" : "");
+          const title = document.createElement("div");
+          title.className = "notice-title";
+          title.textContent = block.title || "";
+          box.appendChild(title);
+
+          const ul = document.createElement("ul");
+          ul.className = "notice-list";
+          (block.items || []).forEach((text) => {
+            const li = document.createElement("li");
+            li.textContent = text;
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+          stage.appendChild(box);
+        });
+      } else if (cfg.layout === "focus") {
+        stage.classList.add("layout-focus");
+        if (shots[0]) {
+          const hero = createShotCard(shots[0], false);
+          hero.classList.add("focus-hero");
+          stage.appendChild(hero);
+        }
+        const details = document.createElement("div");
+        details.className = "focus-details";
+        shots.slice(1, 3).forEach((s) => details.appendChild(createShotCard(s, false)));
+        stage.appendChild(details);
+      } else if (cfg.layout === "compare") {
+        stage.classList.add("layout-compare");
+        shots.slice(0, 2).forEach((s) => stage.appendChild(createShotCard(s, true)));
+      } else if (cfg.layout === "grid3") {
+        stage.classList.add("layout-grid3");
+        if (shots[0]) stage.appendChild(createShotCard(shots[0], false));
+        const bottom = document.createElement("div");
+        bottom.className = "grid3-bottom";
+        shots.slice(1, 3).forEach((s) => bottom.appendChild(createShotCard(s, false)));
+        stage.appendChild(bottom);
+      } else {
+        stage.classList.add("layout-single");
+        if (shots[0]) {
+          stage.appendChild(createShotCard(shots[0], false));
+        }
+        const fillerCards = Array.isArray(cfg.detailCards) && cfg.detailCards.length > 0
+          ? cfg.detailCards.slice(0, 4)
+          : highlights.slice(0, 4);
+        if (fillerCards.length > 0) {
+          const filler = document.createElement("div");
+          filler.className = "single-filler";
+          fillerCards.forEach((item, idx) => filler.appendChild(createHighlightCard(item, idx)));
+          stage.appendChild(filler);
+          if (!cfg.detailCards || cfg.detailCards.length === 0) {
+            renderBottomHighlights = false;
+          }
+        }
+      }
+
+      if (!renderBottomHighlights || highlights.length === 0) {
+        hlRow.style.display = "none";
+      } else {
+        hlRow.style.display = "grid";
+        hlRow.className = "highlights-row" + (highlights.length === 2 ? " cols-2" : "");
+        highlights.slice(0, 3).forEach((item, idx) => {
+          hlRow.appendChild(createHighlightCard(item, idx));
+        });
+      }
+
+      // 渲染完成后二次校准 compare 卡片宽度，确保 DOM 布局稳定后严丝合缝贴图、零左右白条
+      if (cfg.layout === "compare") {
+        requestAnimationFrame(() => {
+          stage.querySelectorAll(".shot-card").forEach((card) => {
+            const img = card.querySelector(".shot-frame img");
+            const ratio = img && img.naturalWidth > 0 && img.naturalHeight > 0
+              ? img.naturalWidth / img.naturalHeight
+              : 16 / 9;
+            fitCompareCardWidth(card, ratio);
+          });
+        });
+      }
+    };
+
+    window.applyTemplateConfig(DEFAULT_CONFIG);
+  </script>
+</body>
+</html>

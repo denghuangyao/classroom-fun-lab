@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>课堂玩点啥｜小红书笔记双图拼图副图母版（1242×1660）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1242px;
+    height: 1660px;
+    overflow: hidden;
+    font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #153657;
+  }
+
+  /* 清透柔光 3:4 画布：默认晴空天蓝渐层 */
+  .canvas {
+    position: relative;
+    width: 1242px;
+    height: 1660px;
+    padding: 26px 40px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.72) 0%, transparent 32%),
+      radial-gradient(circle at 86% 12%, rgba(255, 245, 190, 0.45) 0%, transparent 28%),
+      linear-gradient(180deg, #9ad6ff 0%, #c8eaff 24%, #e5f5ff 58%, #f3faff 86%, #eaf7ff 100%);
+  }
+
+  /* 极简笔记副图模式（推荐）：去掉厚重三层头与底条，把最大面积留给上下两张近全宽实机大图 */
+  .canvas.mode-minimal {
+    padding: 34px 26px 38px;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  /* 薄荷绿主题：适合背诵/默写板书类副图 */
+  .canvas.theme-mint {
+    background:
+      radial-gradient(circle at 16% 8%, rgba(255, 255, 255, 0.74) 0%, transparent 32%),
+      radial-gradient(circle at 84% 12%, rgba(255, 244, 180, 0.46) 0%, transparent 30%),
+      linear-gradient(180deg, #9be5c7 0%, #cff5e5 26%, #eafbf3 60%, #f5fdf9 88%, #e9f9f1 100%);
+  }
+
+  /* 奶油暖黄主题：适合备课/词表配置类副图 */
+  .canvas.theme-cream {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.78) 0%, transparent 34%),
+      radial-gradient(circle at 85% 14%, rgba(162, 217, 255, 0.35) 0%, transparent 32%),
+      linear-gradient(180deg, #ffe39b 0%, #fff1c9 24%, #fff9e8 58%, #fffdf6 88%, #fef6df 100%);
+  }
+
+  /* 暖绯红金主题：适合元旦/节日皮肤与成绩单展示 */
+  .canvas.theme-warm {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.75) 0%, transparent 34%),
+      radial-gradient(circle at 88% 12%, rgba(255, 224, 128, 0.42) 0%, transparent 30%),
+      linear-gradient(180deg, #ffc4b8 0%, #ffe0d9 25%, #fff2ee 60%, #fffaf8 88%, #ffefe9 100%);
+  }
+
+  /* 顶部左右极简云朵与星星氛围装饰 */
+  .cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .cloud::before,
+  .cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+  }
+  .cloud-left {
+    left: -34px;
+    top: 112px;
+    width: 140px;
+    height: 46px;
+  }
+  .cloud-left::before { width: 64px; height: 64px; left: 22px; top: -28px; }
+  .cloud-left::after { width: 48px; height: 48px; right: 20px; top: -18px; }
+  .cloud-right {
+    right: -30px;
+    top: 126px;
+    width: 132px;
+    height: 44px;
+  }
+  .cloud-right::before { width: 58px; height: 58px; left: 20px; top: -24px; }
+  .cloud-right::after { width: 46px; height: 46px; right: 18px; top: -16px; }
+  .mode-minimal .cloud,
+  .mode-minimal .star-deco {
+    display: none;
+  }
+
+  .star-deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    user-select: none;
+  }
+  .star-left {
+    left: 52px;
+    top: 72px;
+    font-size: 28px;
+    color: #ff9f43;
+    filter: drop-shadow(0 2px 4px rgba(255, 159, 67, 0.35));
+  }
+  .star-right {
+    right: 48px;
+    top: 66px;
+    font-size: 38px;
+    color: #ffca28;
+    filter: drop-shadow(0 3px 6px rgba(255, 202, 40, 0.4));
+  }
+
+  /* 0. 极简模式顶部单行轻页眉（仅一行短标签 + 右侧轻巧小角标，零重复文字） */
+  .minimal-bar {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+  .mode-minimal .minimal-bar {
+    display: flex;
+  }
+  .minimal-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 30px;
+    font-weight: 900;
+    color: #163b5c;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 6px rgba(255, 255, 255, 0.85);
+  }
+  .theme-mint .minimal-label { color: #0f4230; }
+  .theme-cream .minimal-label { color: #543209; }
+  .theme-warm .minimal-label { color: #631c1c; }
+
+  .minimal-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1d5bc6;
+    font-size: 22px;
+    font-weight: 900;
+    box-shadow: 0 4px 10px rgba(20, 82, 140, 0.10);
+  }
+  .theme-mint .minimal-step { color: #128044; }
+  .theme-cream .minimal-step { color: #c4620a; }
+  .theme-warm .minimal-step { color: #c42828; }
+
+  .minimal-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 4px 12px rgba(20, 72, 120, 0.08);
+    font-size: 22px;
+    font-weight: 800;
+    color: #21486b;
+  }
+  .minimal-brand img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+
+  /* 1. 完整模式顶部居中三层标题区 */
+  .header {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+  }
+  .mode-minimal .header {
+    display: none;
+  }
+
+  .top-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 26px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.98);
+    box-shadow: 0 5px 14px rgba(26, 98, 166, 0.12);
+    font-size: 24px;
+    font-weight: 800;
+    color: #21486b;
+  }
+  .top-pill .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff8c32;
+    flex-shrink: 0;
+  }
+  .top-pill .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 6px;
+    padding-left: 12px;
+    border-left: 2px solid rgba(33, 72, 107, 0.16);
+    color: #2a5b88;
+  }
+  .top-pill .brand-mini img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  .main-title {
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: 1px;
+    color: #133252;
+    text-align: center;
+    text-shadow:
+      0 3px 0 rgba(255, 255, 255, 0.92),
+      0 6px 18px rgba(255, 255, 255, 0.85);
+  }
+  .theme-mint .main-title { color: #0e3b2c; }
+  .theme-cream .main-title { color: #472a08; }
+  .theme-warm .main-title { color: #5c1919; }
+
+  .sub-capsule {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 34px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffe775 0%, #ffd23f 100%);
+    border: 2.5px solid #ffffff;
+    box-shadow:
+      0 4px 0 #e6b225,
+      0 8px 16px rgba(186, 134, 16, 0.18);
+    font-size: 27px;
+    font-weight: 900;
+    color: #4f2c00;
+    letter-spacing: 0.5px;
+  }
+
+  /* 2. 中部双图拼图舞台（自动按截图实际宽高比贴框，彻底零左右白边） */
+  .stage {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  }
+  .mode-minimal .stage {
+    flex: 0 0 auto;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .shot-card {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 26px;
+    padding: 11px 14px 13px;
+    border: 2.5px solid rgba(255, 255, 255, 0.98);
+    box-shadow:
+      0 12px 28px rgba(25, 92, 156, 0.14),
+      0 2px 6px rgba(25, 92, 156, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  /* 极简模式下卡片直接撑至近全宽，截图按精确 16:9 展开（宽约 1156px，清晰度拉满） */
+  .mode-minimal .shot-card {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 13px 14px 14px;
+    border-radius: 28px;
+    gap: 11px;
+  }
+
+  /* 卡片顶部精巧栏：左彩色胶囊标签 + 右带色圆点卖点短语 */
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 4px;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+  .mode-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 22px;
+    border-radius: 999px;
+    font-size: 24px;
+    font-weight: 900;
+    color: #ffffff;
+    background: linear-gradient(135deg, #d9383a 0%, #ef5350 100%);
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(217, 56, 58, 0.22);
+  }
+  .mode-badge.color-purple {
+    background: linear-gradient(135deg, #6938ef 0%, #865bf7 100%);
+    box-shadow: 0 4px 10px rgba(105, 56, 239, 0.22);
+  }
+  .mode-badge.color-blue {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+  }
+  .mode-badge.color-green {
+    background: linear-gradient(135deg, #169c4b 0%, #24ba60 100%);
+    box-shadow: 0 4px 10px rgba(22, 156, 75, 0.22);
+  }
+  .mode-badge.color-orange {
+    background: linear-gradient(135deg, #e05d14 0%, #f58229 100%);
+    box-shadow: 0 4px 10px rgba(224, 93, 20, 0.22);
+  }
+
+  .card-tip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #2c4a66;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-tip .tip-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d9383a;
+    flex-shrink: 0;
+  }
+  .card-tip.color-purple .tip-dot { background: #6938ef; }
+  .card-tip.color-blue .tip-dot { background: #2563eb; }
+  .card-tip.color-green .tip-dot { background: #169c4b; }
+  .card-tip.color-orange .tip-dot { background: #e05d14; }
+
+  .shot-frame {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #eef6fc;
+    border: 1.5px solid rgba(30, 82, 132, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mode-minimal .shot-frame {
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+  }
+  .shot-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* 3. 底部单行白条卖点栏（完整模式显示，极简模式隐藏） */
+  .footer-bar {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 62px;
+    padding: 10px 24px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 2px solid rgba(255, 255, 255, 0.98);
+    box-shadow: 0 8px 20px rgba(25, 92, 156, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .mode-minimal .footer-bar {
+    display: none;
+  }
+  .footer-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 900;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+  .theme-mint .footer-tag { background: linear-gradient(135deg, #169c4b 0%, #24ba60 100%); }
+  .theme-cream .footer-tag { background: linear-gradient(135deg, #d96b14 0%, #f08c28 100%); }
+  .theme-warm .footer-tag { background: linear-gradient(135deg, #c92a2a 0%, #e04646 100%); }
+  .footer-text {
+    font-size: 25px;
+    font-weight: 800;
+    color: #1f3c58;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <div class="cloud cloud-left"></div>
+    <div class="cloud cloud-right"></div>
+    <span class="star-deco star-left">★</span>
+    <span class="star-deco star-right">★</span>
+
+    <!-- 极简模式顶部单行轻页眉 -->
+    <div class="minimal-bar" id="minimalBar">
+      <div class="minimal-label">
+        <span class="minimal-step" id="minimalStep">02</span>
+        <span id="minimalLabel">课间背诵与抽词默写</span>
+      </div>
+      <div class="minimal-brand" id="minimalBrand">
+        <img src="./avatar-ketangwandiansha-transparent.png" alt="课堂玩点啥" />
+        <span id="minimalBrandName">课堂玩点啥</span>
+      </div>
+    </div>
+
+    <!-- 完整模式顶部居中三层标题 -->
+    <header class="header">
+      <div class="top-pill">
+        <span class="dot"></span>
+        <span id="topPillText">教室大屏 · 电脑平板横屏通用</span>
+        <span class="brand-mini" id="brandMini">
+          <img src="./avatar-ketangwandiansha-transparent.png" alt="课堂玩点啥" />
+          <span id="brandName">课堂玩点啥</span>
+        </span>
+      </div>
+      <h1 class="main-title" id="mainTitle">课间背诵 + 抽词默写，一屏全搞定</h1>
+      <div class="sub-capsule" id="subCapsule">默写完一键把这批词拉进竞赛</div>
+    </header>
+
+    <!-- 中部上下双图拼图区 -->
+    <main class="stage" id="stage"></main>
+
+    <!-- 底部单行白条卖点栏（完整模式用） -->
+    <footer class="footer-bar" id="footerBar">
+      <span class="footer-tag" id="footerTag">离线直开</span>
+      <span class="footer-text" id="footerText">适配教室大屏与电脑浏览器 · 断网也能双击即开</span>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * 小红书笔记双图拼图副图配置（通过 window.applyTemplateConfig 注入）
+     * theme 可选：sky | mint | cream | warm
+     * minimal: true（推荐用于笔记副图，去掉厚重头尾，近全宽双图）/ false（带三层大标题与底条）
+     */
+    const DEFAULT_CONFIG = {
+      theme: "sky",
+      minimal: true,
+      minimalStep: "",
+      minimalLabel: "课间背诵与抽词默写",
+      showMinimalBar: true,
+      topPill: "教室大屏 · 电脑平板横屏通用",
+      brandName: "课堂玩点啥",
+      showBrand: true,
+      title: "课间背诵 + 抽词默写，一屏全搞定",
+      subCapsule: "全屏无滚动板书 · 默写完一键开赛",
+      shots: [
+        {
+          src: "",
+          tag: "课间背诵板书",
+          tip: "1~4栏满屏排布 · 支持打乱词序",
+          color: "red"
+        },
+        {
+          src: "",
+          tag: "抽词默写黑板",
+          tip: "随机抽10/15/20词 · 点单行原地核对",
+          color: "purple"
+        }
+      ],
+      footerTag: "离线直开",
+      footerText: "适配教室大屏与电脑浏览器 · 断网也能双击即开"
+    };
+
+    /**
+     * 完整模式下按真实图片宽高比贴合卡片宽度，彻底消除卡片内部左右白条；
+     * 极简模式下卡片直接近全宽 + 16:9 严丝合缝展开。
+     */
+    function syncCardWidths() {
+      const canvas = document.getElementById("canvas");
+      const stage = document.getElementById("stage");
+      const footer = document.getElementById("footerBar");
+      if (!stage || !canvas) return;
+      if (canvas.classList.contains("mode-minimal")) return;
+
+      const maxWidth = stage.clientWidth;
+      const cards = Array.from(stage.querySelectorAll(".shot-card"));
+      const widths = [];
+
+      cards.forEach((card) => {
+        const frame = card.querySelector(".shot-frame");
+        const img = card.querySelector(".shot-frame img");
+        if (!frame) return;
+        const fh = frame.clientHeight;
+        if (fh <= 0) return;
+        const ratio =
+          img && img.naturalWidth > 0 && img.naturalHeight > 0
+            ? img.naturalWidth / img.naturalHeight
+            : 16 / 9;
+        const targetW = Math.min(maxWidth, Math.round(fh * ratio) + 36);
+        card.style.width = `${targetW}px`;
+        widths.push(targetW);
+      });
+
+      if (footer && widths.length > 0) {
+        footer.style.width = `${Math.round(Math.max(...widths))}px`;
+      }
+    }
+
+    /** 渲染双图拼图副图 */
+    window.applyTemplateConfig = function applyTemplateConfig(userCfg = {}) {
+      const cfg = { ...DEFAULT_CONFIG, ...userCfg };
+      const isMinimal = Boolean(cfg.minimal);
+
+      const canvas = document.getElementById("canvas");
+      const classes = ["canvas"];
+      if (cfg.theme && cfg.theme !== "sky") classes.push(`theme-${cfg.theme}`);
+      if (isMinimal) classes.push("mode-minimal");
+      canvas.className = classes.join(" ");
+
+      // 极简模式顶部单行轻页眉
+      const minBar = document.getElementById("minimalBar");
+      const minStep = document.getElementById("minimalStep");
+      document.getElementById("minimalLabel").textContent = cfg.minimalLabel || cfg.title || "";
+      minStep.textContent = cfg.minimalStep || "";
+      minStep.style.display = cfg.minimalStep ? "inline-flex" : "none";
+      document.getElementById("minimalBrandName").textContent = cfg.brandName || "课堂玩点啥";
+      document.getElementById("minimalBrand").style.display = cfg.showBrand === false ? "none" : "inline-flex";
+      if (isMinimal) {
+        minBar.style.display = cfg.showMinimalBar === false ? "none" : "flex";
+      } else {
+        minBar.style.display = "none";
+      }
+
+      // 完整模式头尾文案
+      document.getElementById("topPillText").textContent = cfg.topPill || "";
+      document.getElementById("brandName").textContent = cfg.brandName || "课堂玩点啥";
+      document.getElementById("brandMini").style.display = cfg.showBrand === false ? "none" : "inline-flex";
+      document.getElementById("mainTitle").textContent = cfg.title || "";
+      const subEl = document.getElementById("subCapsule");
+      subEl.textContent = cfg.subCapsule || "";
+      subEl.style.display = cfg.subCapsule ? "inline-flex" : "none";
+
+      const footerTagEl = document.getElementById("footerTag");
+      const footerTextEl = document.getElementById("footerText");
+      const footerBar = document.getElementById("footerBar");
+      footerTagEl.textContent = cfg.footerTag || "";
+      footerTagEl.style.display = cfg.footerTag ? "inline-flex" : "none";
+      footerTextEl.textContent = cfg.footerText || "";
+      if (!isMinimal) {
+        footerBar.style.display = (cfg.footerTag || cfg.footerText) ? "flex" : "none";
+      }
+
+      const stage = document.getElementById("stage");
+      stage.innerHTML = "";
+      const shots = Array.isArray(cfg.shots) ? cfg.shots.slice(0, 2) : [];
+
+      shots.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "shot-card";
+
+        const head = document.createElement("div");
+        head.className = "card-head";
+
+        const color = item.color || (idx === 0 ? "red" : "purple");
+        const colorCls = color !== "red" ? ` color-${color}` : "";
+
+        const badge = document.createElement("span");
+        badge.className = "mode-badge" + colorCls;
+        badge.textContent = item.tag || `界面 ${idx + 1}`;
+        head.appendChild(badge);
+
+        if (item.tip) {
+          const tip = document.createElement("span");
+          tip.className = "card-tip" + colorCls;
+          const dot = document.createElement("span");
+          dot.className = "tip-dot";
+          tip.appendChild(dot);
+          tip.appendChild(document.createTextNode(item.tip));
+          head.appendChild(tip);
+        }
+
+        card.appendChild(head);
+
+        const frame = document.createElement("div");
+        frame.className = "shot-frame";
+        if (item.src) {
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.tag || "真实软件运行截图";
+          if (item.crop && Number(item.crop.scale) > 1) {
+            const x = Number(item.crop.x ?? 50);
+            const y = Number(item.crop.y ?? 50);
+            const scale = Number(item.crop.scale);
+            img.style.objectFit = "cover";
+            img.style.objectPosition = `${x}% ${y}%`;
+            img.style.transformOrigin = `${x}% ${y}%`;
+            img.style.transform = `scale(${scale})`;
+          }
+          img.addEventListener("load", () => requestAnimationFrame(syncCardWidths));
+          frame.appendChild(img);
+        }
+        card.appendChild(frame);
+        stage.appendChild(card);
+      });
+
+      requestAnimationFrame(() => requestAnimationFrame(syncCardWidths));
+    };
+
+    window.applyTemplateConfig(DEFAULT_CONFIG);
+  </script>
+</body>
+</html>

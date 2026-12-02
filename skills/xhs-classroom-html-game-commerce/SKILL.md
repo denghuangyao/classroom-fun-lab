@@ -1,38 +1,48 @@
 ---
 name: xhs-classroom-html-game-commerce
 description: >-
-  用于「课堂趣玩实验室」在小红书个人售卖小学学科课堂互动游戏（数学、语文、英语等）及课堂管理通用工具
+  用于「课堂玩点啥」在小红书个人售卖小学学科课堂互动游戏（数学、语文、英语等）及课堂管理通用工具
   （点名、分组、抽奖、积分榜、倒计时等）HTML 单文件数字商品的运营规则与工作流技能。
   当用户需要从离线 HTML 建立产品事实档案（product-brief.md）、做产品体验与上架前核查、
-  生成商品发布包、撰写小红书笔记、产出配图方案或成品图规范、策划选题、回复教师咨询、
-  制定网盘自动发货与合规售后规则、汇总教师反馈或做数据复盘时，使用本技能。
+  结合小红书竞品信息做商品估价与定价建议、创建小红书商品（≤20字商品名称、含发货与使用说明的商品描述、
+  0～9张商品图、无需邮寄与自动发货设置）、生成商品发布包、撰写小红书笔记、产出配图方案或成品图规范、
+  策划选题、回复教师咨询、制定网盘自动发货与合规售后规则、汇总教师反馈或做数据复盘时，使用本技能。
 ---
 
-# 课堂趣玩实验室｜小红书课堂互动 HTML 商品运营技能
+# 课堂玩点啥｜小红书课堂互动 HTML 商品运营技能
 
 本技能以**单入口 + 按需加载参考模块**运行，兼顾“新产品完整上架”与“日常单点运营任务”。
 
 ## 一、核心原则与硬性边界
 
 1. **产品档案（`product-brief.md`）是唯一事实来源（SSOT）**：
-   - 每款商品在各自目录维护唯一一份 `product-brief.md`（空白模板见 [product-brief-template.md](./references/product-brief-template.md)），记录交付版本号、实测文件大小、功能边界、三类兼容性状态（已测试通过 / 理论上可运行未实测 / 尚未验证或不支持）、交付清单与证据来源。
+   - 每款商品在各自目录维护唯一一份 `product-brief.md`（空白模板见 [product-brief-template.md](./references/product-brief-template.md)），记录交付版本号、实测文件大小（仅内部留档）、核心功能、未做项边界（仅内部防夸大核对与客服被问时如实答复）、三类兼容性状态（已测试通过 / 理论上可运行未实测 / 尚未验证或不支持）、交付清单与证据来源。
    - 写笔记、做商详、出配图或答复“普通希沃能不能用”时，**只读取该档案中的对应字段**，不得跨产品套用示例参数。
    - 产品更新版本后，必须先更新 `product-brief.md`，再同步核对受影响的商品页、FAQ、客服话术和配图。
 2. **区分「首发硬检查项」与「可调运营默认值」**：
    - **首发硬检查项（任一项未过不得上架）**：真实运行截图、准确无误的核心功能/出题逻辑、清晰可验证的商用授权、可履约的兼容/交付/售后承诺、以及已核对店铺类目条件并由买家视角跑通的发货链路。
    - **可调运营默认值（按产品与账号数据灵活调整）**：如商品图 5～7 张、初期内容比例（50%演示 / 25%教程 / 15%开发分享 / 10%更新反馈）、笔记正文建议篇幅等，不机械凑数。
-3. **严格区分「配图方案」与「成品图」两种交付**：
+3. **严格区分「配图方案」与「成品图」两种交付，并执行「统一品牌识别 + 灵活内容封面」分级视觉体系**：
    - **配图方案**：逐张配图的所需真实截图清单、主副文案、标注文字、构图版式与 AI 辅助背景/装饰说明。
    - **成品图**：使用实际交付版本的真实截图按规范排版合成、可直接上传小红书的图片文件。
-   - 执行视觉任务前先明确交付形态；**严禁凭空绘制或修改软件真实 UI**，宣传插画（如角色朝向、动作、比赛方向）亦须与产品真实玩法一致。
-4. **缺资料处理与可验证表述**：
+   - **四类图分级规范（详见 [05-brand-guidelines.md](./references/05-brand-guidelines.md)）**：商品首图默认做成紧凑「卖点总览」（沿用 7 张商品图结构与 1242 × 1660 PNG 规格，顶部紧凑保留「黄星+课堂玩点啥」角标，按「一句话用途主标题 → 代表性原始实机画面 → 2 列 × 3 行短标题+一行说明卖点卡」组织，导出前须过手机列表与手机点开双尺寸检查）；产品功能副图用固定角标聚焦单点；**推流笔记封面高自由度、小角标即可，围绕课堂痛点独立设计，绝不每篇照搬商品广告模板**；教学技巧/开发分享图仅用小星星轻量点缀。
+   - 执行视觉任务前先明确交付形态与图片类别；采用 **「AI 生图无字插画氛围底图 + HTML 精准合成」** 混合出图体系（默认复用 `assets/bg-cover-compact-3x4.jpg`，需要定制新品氛围底图时自动调用当前环境的 Antigravity `image-generator` 或 Codex `image_gen` 生成 3:4 无字底图并注入 `bgImage`）；**严禁直接拿 AI 重绘界面当真实产品展示，正式成品图必须嵌回原始 HTML 高清真截图**，宣传插画（如角色朝向、动作、比赛方向）亦须与产品真实玩法一致。
+4. **缺资料处理、前后台分层表达与可验证表述**：
+   - **区分「推流笔记（前台种草）」与「商品页/发货/客服（后台合规兜底）」的表达口径**：
+     - **推流笔记与笔记配图**：用老师听得懂的教室日常语言表达（如“教室大屏 / 教学一体机 / 教室电脑横屏”“免安装、断网也能用、拷 U 盘带进教室浏览器直接全屏打开”），**默认不写**“暂不提供免费试用”“单个 HTML 文件（约 3.7MB）”“（图为 Windows+Edge 模拟演示）”或反复强调单一浏览器型号等生硬技术/免责话术；结尾采用自然促单引导（如“有需要的老师可以直接点击笔记下方商品链接查看详情和下单～”）；
+     - **商品详情页、自动发货、随包说明书/FAQ 与客服答疑**：保留完整透明的交付形态、网盘下载到本地打开提示、适用设备与必要使用前提，降低售后纠纷；**但同样须用老师听得懂的教室日常语言和简洁真诚的口吻表达**——
+       1. **全部对外文案与交付物一律不标注具体文件体积（如 `约 4.10 MB`）**：包括商品描述、商品图、自动发货文案、随包说明书 PDF/TXT 与笔记，具体体积仅留存内部 `product-brief.md`；同时**仅 HTML 主文件保留版本号（便于老买家区分新旧版），自动发货文案与随包说明书 PDF/TXT 均不写死版本号与含版本号的长文件名**，且**商品/服务描述严格 ≤ 950 字符**（平台上限 1000 字符，按 UTF-16 含换行、空格与 Emoji 计，生成后须核验字符数）、自动发货严格控制字数（占位符版 ≤ 410 字，填入真实网盘链接后总长 ≤ 500 字），防止被小红书输入框截断，且后续升级替换新版 HTML 时所有配套文案与说明书均免修改；
+       2. **适用设备贴合教室真实场景**：优先用老师熟悉的设备表述（如“教室多媒体一体机（如希沃白板等 Windows 教学大屏）、讲台电脑外接投影、笔记本或台式电脑，用 Edge / Chrome 等电脑浏览器打开，推荐横屏全屏使用”），**不写 `1920×1080` 等技术分辨率参数，也不写“已在 Windows + Microsoft Edge 离线实测通过，也可尝试现代浏览器”这类生硬测试报告腔**；
+       3. **本产品没有的功能无需在对外文案特别说明**：商详、自动发货、笔记、配图与说明书只如实讲清“实际包含什么功能”以及“必要的打开方式/设备前提（如先下载到本地、横屏大屏使用、不支持手机竖屏）”，**不主动罗列“本工具不含 XX 功能 / 暂不支持 XX”**；未做功能仅留存 `product-brief.md` 防止编造宣传，并在老师主动咨询时诚实答复；
+       4. **售后表达简洁真诚**：底部售后统一用“本商品为离线数字文件，发货后不支持无理由退换，下单前请老师先看看演示和适用设备，确认合用再拍～使用中遇到链接失效、文件打不开、不会设置或发现小 Bug，随时私信我，看到会尽快帮您排查解决。”（**避免“按平台规则处理”等冷硬法务腔，也不主动写“退款”字眼**）；
+       5. **规避站外词与违背玩法的冗余补充**：小红书站内所有商品图、商品描述、笔记与自动发货均**严禁出现“微信 / QQ”等站外平台词**（防文本/OCR 误判引流）；商品图 7（使用与购前须知）中随包说明简写为 **“随包附带使用说明书”**，不重复提示“网盘内直接预览”，多人触屏只按硬件事实说明（**严禁擅自脑补“也可轮流点选或由老师操控”**等与竞赛玩法冲突的替代建议），并检查无末尾孤字折行；
    - 缺真实截图时，先交付文案与**缺口截图清单**，不拿想象画面替代；
-   - 缺实测的功能或设备兼容性，一律留在内部核对清单中标明“待核验/未验证”，不得写进对外保证；
-   - 网盘打开统一表述为：**“请先将文件下载到电脑本地，再用浏览器打开，网盘预览可能无法正常运行交互。”**
+   - 缺实测的功能或设备兼容性，留在内部核对清单与商品页边界说明中标明，不得在笔记或客服中做超出事实的保证（如不保证未知一体机型号的多指并发能力）；
+   - 网盘打开统一表述（用于商品页/发货/说明书/置顶或客服答疑）：**“请先将文件下载到电脑本地，再用浏览器打开，网盘预览可能无法正常运行交互。”**
    - 补发时限、更新范围、售后承诺须匹配卖家实际服务能力，并符合平台规则与适用法律，**不简单写“一律不退不换”**；
    - 核对发货话术与流程文档**不等于已验证小红书店铺后台设置或实际发货**。
-5. **严格区分「模拟演示」与「真实课堂反馈」**：
-   - 不提供免费试用；开发机/实机演示须明确标注演示环境，尚未采集到真实已购教师或真实课堂反馈前严禁编造。
+5. **严格区分「真实软件实录」与「真实课堂反馈」**：
+   - 笔记配图必须来自真实软件运行截图，严禁 AI 伪造软件 UI；尚未采集到真实已购教师或真实课堂反馈前严禁编造教师好评；但不要求在推流笔记正文和笔记图角落反复生硬标注“Windows+Edge 模拟演示”。
 
 ---
 
@@ -53,10 +63,11 @@ description: >-
 
 | 用户任务场景 | 执行要点与默认输出粒度 | 按需加载的参考文档 |
 | :--- | :--- | :--- |
-| **建/更新产品档案（`product-brief.md`）** | 审计 HTML/文档/测试记录，区分已确认、待验证、不支持，输出标准化档案 | [product-brief-template.md](./references/product-brief-template.md) + [01-user-review-and-production.md](./references/01-user-review-and-production.md) |
+| **建/更新产品档案（`product-brief.md`）** | 审计 HTML/文档/测试记录（可先运行 `scripts/build-delivery-pack.mjs --audit-only` 获取实测体积与零外链检测结果），区分已确认、待验证、不支持，输出标准化档案 | [product-brief-template.md](./references/product-brief-template.md) + [01-user-review-and-production.md](./references/01-user-review-and-production.md) |
 | **产品体验评审 / 视觉与内容优化** | 双视角 6 问体检 + 5 条上架硬拦截清单检查（24/30 仅作内部打磨参考） | [01-user-review-and-production.md](./references/01-user-review-and-production.md) |
-| **生成商品发布包（标题/商详/配图）** | 先读 `product-brief.md`；明确交付「配图方案」还是「成品图」 | [02-packaging-and-promotion.md](./references/02-packaging-and-promotion.md) + [05-brand-guidelines.md](./references/05-brand-guidelines.md) |
-| **写一篇小红书笔记** | 先读 `product-brief.md`；支持每日双更防重（可不用痛点切入点与固定模板，单篇聚焦 1 个点，同日两篇错开形态与长短）；要整套才给 9 项，只问某一项则只给该项 | [02-packaging-and-promotion.md](./references/02-packaging-and-promotion.md) + [05-brand-guidelines.md](./references/05-brand-guidelines.md) |
+| **商品估价 / 小红书竞品定价建议** | 先读 `product-brief.md`；有小红书竞品样本（截图/清单/合规浏览实采）时执行去噪与 4 步对标估价，无样本时仅给 L1～L4 经验初估 + 搜词清单（严禁编造竞品价与销量），输出首发尝鲜价、日常主售价与 SKU 建议 | [04-pricing-competitor-review.md](./references/04-pricing-competitor-review.md) |
+| **创建小红书商品 / 生成商品发布包** | 先读 `product-brief.md`；按平台真实表单输出四件套：① 商品/服务名称（严格 ≤ 20 字）、② 商品/服务描述（严格 ≤ 950 字符，平台上限 1000 字符，聚焦「是什么 / 适合谁用 / 怎么交付 / 售后说明」并含底部通用说明）、③ 商品图（≤ 9 张，明确「配图方案」或调用 `scripts/capture-html.mjs` 抓取真实截图并渲染「成品图」）、④ 无需邮寄 + 精简自动发货文案（占位符版 ≤ 410 字，含真实链接严格 ≤ 500 字）；交付包可用 `scripts/build-delivery-pack.mjs` 一键生成 | [06-product-creation-template.md](./references/06-product-creation-template.md) + [02-packaging-and-promotion.md](./references/02-packaging-and-promotion.md) + [05-brand-guidelines.md](./references/05-brand-guidelines.md) |
+| **写一篇小红书笔记** | 先读 `product-brief.md`；每篇推流笔记须自然答清 4 核心要素（是什么、包含什么、为什么这么设计、用户价值与解决什么痛点），通过轮换叙事顺序/重点/语气实现每日双更防重；要整套给 9 项，只问某一项则只给该项 | [02-packaging-and-promotion.md](./references/02-packaging-and-promotion.md) + [05-brand-guidelines.md](./references/05-brand-guidelines.md) |
 | **策划一周选题（轻量入口）** | 基于产品档案与教学节点输出选题列表（目标、场景、钩子、所需真实截图），避免纯广告化 | [02-packaging-and-promotion.md](./references/02-packaging-and-promotion.md) |
 | **回复教师咨询 / 写发货与售后 / 合规审查** | 先读 `product-brief.md` 的兼容性与售后边界字段；先答真问题，未知型号不保证兼容 | [03-delivery-aftersales-compliance.md](./references/03-delivery-aftersales-compliance.md) |
 | **复盘单篇笔记或阶段数据** | 基于真实提供数据，区分数据事实、可能推测与待验证假设；样本不足直说“暂时无法判断” | [04-pricing-competitor-review.md](./references/04-pricing-competitor-review.md) |
@@ -68,9 +79,9 @@ description: >-
 
 1. **建立产品唯一事实档案**：审计 HTML 与测试记录，输出该商品的 `product-brief.md`，标记待验证项与版权状态。
 2. **上架硬门槛与体验体检**：检查 5 条硬拦截项（出题/运行/宣传一致/版权/发货链路），结合双视角 6 问优化产品短板。
-3. **提炼包装与定价**：按实测参数翻译核心卖点，参考 [04-pricing-competitor-review.md](./references/04-pricing-competitor-review.md) 确定价格带与 SKU。
-4. **产出商品发布包与配图**：结合 [05-brand-guidelines.md](./references/05-brand-guidelines.md) 编写商详、首篇演示笔记，并按约定交付「配图方案」或「成品图」。
-5. **配置交付包与售后说明**：准备网盘交付目录（首选交付方案）、图文/纯文本 FAQ 与合规售后条款，排查违禁词。
+3. **提炼包装与竞品对标定价**：按实测参数翻译核心卖点，参考 [04-pricing-competitor-review.md](./references/04-pricing-competitor-review.md) 结合小红书在售竞品样本（或先按 L1～L4 经验初估并搜词校准）确定首发尝鲜价、日常主售价与可选 SKU。
+4. **产出小红书创建商品四件套与推流笔记**：按 [06-product-creation-template.md](./references/06-product-creation-template.md) 生成 ≤ 20 字商品名、≤ 950 字符商品描述（平台上限 1000 字符，含交付与售后说明）、0～9 张商品图（结合 [05-brand-guidelines.md](./references/05-brand-guidelines.md) 交付「配图方案」或「成品图」），以及首篇演示笔记。
+5. **配置网盘交付包与自动发货**：准备网盘交付目录与说明书，后台勾选「无需邮寄」并按通用模板配置「自动发货」，核对售后条款并排查违禁词。
 6. **发布前实操核验（不可跳过）**：
    - 核对小红书当前店铺与类目的实际交付与自动发货条件；
    - 以**真实买家视角**跑通收链接 → 下载到本地 → 浏览器打开运行全流程；
@@ -78,13 +89,46 @@ description: >-
 
 ---
 
-## 五、技能安装与打包完整性检查
+## 五、内置出图与打包工具脚本（零第三方依赖）
 
-复制、迁移、安装或打包本技能时，必须确认以下 **6 份参考文件**完整存在于本 `SKILL.md` 同级的 `references/` 目录中，且文件名与相对路径完全一致：
+本技能自带纯 Node.js（≥ v22）+ 本机 Chrome/Edge 的无头自动化脚本，位于同级 `scripts/` 目录，给到离线 HTML 仓库即可直接完成真实界面抓图、成品图渲染与网盘交付包构建：
 
-- [ ] `references/product-brief-template.md`
-- [ ] `references/01-user-review-and-production.md`
-- [ ] `references/02-packaging-and-promotion.md`
-- [ ] `references/03-delivery-aftersales-compliance.md`
-- [ ] `references/04-pricing-competitor-review.md`
-- [ ] `references/05-brand-guidelines.md`
+1. **真实界面抓图 & 成品图渲染（`scripts/capture-html.mjs`）**：
+   - 单张渲染：`node scripts/capture-html.mjs --input <HTML> --output <PNG> --width 1242 --height 1660`
+   - 批量抓取/渲染：`node scripts/capture-html.mjs --config <shots.json>`（支持 `click`、`clickText`、`fill`、`eval`、`wait` 交互动作抓取真实游戏界面，支持 `measure` 顺带输出目标按钮/区域的精确百分比坐标供说明书步骤标注使用，也支持通过 `injectConfig` 向 `assets/*.html` 模板注入配置批量导出成品 PNG）。
+2. **离线 HTML 审计 & 网盘交付包/图文说明书 PDF 构建（`scripts/build-delivery-pack.mjs`）**：
+   - 仅审计体积与外链：`node scripts/build-delivery-pack.mjs --html <离线HTML> --audit-only`
+   - 一键生成极简对外分享目录（`[分类]-[商品简称]（离线版）/`，不带版本号便于原链接原地更新；内含图文 `00-【必看】使用说明书与常见问题FAQ.pdf`、纯文本 `00-【必看】打开前先看这里.txt`、自动规范命名的 `01-【下载后浏览器打开】[商品简称]_v[版本号].html`）：
+     `node scripts/build-delivery-pack.mjs --html <离线HTML> --category <数学/语文/英语/工具> --name <商品简称> --version <版本号> --out <输出目录> [--manual <说明书.md>] [--preview-png <预览图.png>]`
+   - 单独生成/调试图文说明书 PDF（说明书 Markdown 支持 `![图注](真实截图)` 普通插图与 ` ```figure ` JSON 块叠加步骤 `1/2/3` 圆标、高亮框及气泡标签，详见 [03-delivery-aftersales-compliance.md](./references/03-delivery-aftersales-compliance.md)）：
+     `node scripts/build-delivery-pack.mjs --manual <说明书.md> --name <商品简称> --pdf-out <输出PDF路径> [--preview-png <预览图.png>]`
+
+---
+
+## 六、技能安装与打包完整性检查
+
+复制、迁移、安装或打包本技能时，必须确认以下文件完整存在于本 `SKILL.md` 同级目录中，且文件名与相对路径完全一致：
+
+- **参考规范（7 份）**：
+  - [ ] `references/product-brief-template.md`
+  - [ ] `references/01-user-review-and-production.md`
+  - [ ] `references/02-packaging-and-promotion.md`
+  - [ ] `references/03-delivery-aftersales-compliance.md`
+  - [ ] `references/04-pricing-competitor-review.md`
+  - [ ] `references/05-brand-guidelines.md`
+  - [ ] `references/06-product-creation-template.md`
+- **视觉与文档母版（`assets/`）**：
+  - [ ] `assets/avatar-ketangwandiansha.jpg`
+  - [ ] `assets/avatar-ketangwandiansha-transparent.png`
+  - [ ] `assets/bg-cover-compact-3x4.jpg`（紧凑校园操场 3:4 默认首图无字底图）
+  - [ ] `assets/bg-detail-campus-3x4.jpg`（晴空校园 3:4 默认副图无字底图，与首图视觉同源）
+  - [ ] `assets/bg-school-blackboard-3x4.jpg`（备用校园黑板 3:4 无字底图）
+  - [ ] `assets/product-cover-template.html`（商品首图卖点总览母版，插画底图 + 精准合成 1242×1660）
+  - [ ] `assets/product-detail-template.html`（商品功能详情副图母版）
+  - [ ] `assets/note-cover-template.html`（推流笔记痛点封面母版，支持单图 / `stack2` 双图 / `trio` 1大2小多玩法同框）
+  - [ ] `assets/note-collage-template.html`（推流笔记双图拼图副图母版，3:4 上下双图顶标 + 单行卖点白条，零左右白边）
+  - [ ] `assets/manual-pdf-template.html`（买家使用说明书 A4 PDF 模板）
+- **出图与打包脚本（`scripts/`）**：
+  - [ ] `scripts/lib/cdp-browser.mjs`
+  - [ ] `scripts/capture-html.mjs`
+  - [ ] `scripts/build-delivery-pack.mjs`

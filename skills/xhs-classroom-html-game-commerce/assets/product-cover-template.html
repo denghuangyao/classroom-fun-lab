@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>课堂玩点啥｜商品首图卖点总览母版（插画底图 + 精准合成 1242×1660）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1242px;
+    height: 1660px;
+    overflow: hidden;
+    font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #87cefa;
+    color: #15384b;
+  }
+
+  /* 1. 画布：默认使用 AI 生成的 3:4 校园插画无字底图，支持通过 bgImage 动态替换商品专属底图 */
+  .canvas {
+    position: relative;
+    width: 1242px;
+    height: 1660px;
+    overflow: hidden;
+    background-image: url("./bg-cover-compact-3x4.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% 100%;
+  }
+
+  /* 2. 左上角固定品牌角标：柔白云感底 + 破框透明黄星宝 */
+  .brand-pill {
+    position: absolute;
+    top: 16px;
+    left: 34px;
+    height: 54px;
+    padding: 0 24px 0 68px;
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(24, 102, 175, 0.22);
+    z-index: 30;
+  }
+  .brand-pill img {
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-4deg);
+    width: 74px;
+    height: 74px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(20, 88, 152, 0.24));
+    pointer-events: none;
+  }
+  .brand-pill span {
+    font-size: 27px;
+    font-weight: 900;
+    color: #1a3b58;
+    letter-spacing: 1px;
+  }
+
+  /* 3. 顶部左侧立体木框墨绿黑板：紧贴左上留白区，完美避让右上欢呼红领巾小朋友 */
+  .blackboard-wrap {
+    position: absolute;
+    top: 84px;
+    left: 34px;
+    width: 774px;
+    height: 250px;
+    transform: rotate(-2.2deg);
+    z-index: 20;
+  }
+  .blackboard-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    border-radius: 30px;
+    background: linear-gradient(160deg, #f0b857 0%, #d48932 48%, #b76b1f 100%);
+    box-shadow:
+      0 12px 24px rgba(18, 74, 128, 0.28),
+      inset 0 4px 4px rgba(255, 241, 198, 0.65),
+      inset 0 -4px 6px rgba(128, 66, 12, 0.45);
+  }
+  .blackboard-surface {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    padding: 12px 28px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(circle at 30% 24%, rgba(74, 166, 108, 0.34) 0%, rgba(74, 166, 108, 0) 58%),
+      linear-gradient(180deg, #1b6b3e 0%, #125430 62%, #0e4627 100%);
+    box-shadow:
+      inset 0 6px 14px rgba(6, 36, 19, 0.55),
+      inset 0 -3px 8px rgba(105, 206, 138, 0.16);
+  }
+
+  /* 黑板角饰：亮黄小星与嫩绿叶，呼应校园卡通插画风格 */
+  .bb-star {
+    position: absolute;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 4px rgba(112, 58, 0, 0.38));
+    z-index: 25;
+  }
+  .bb-star-tl { top: -12px; left: 16px; width: 46px; height: 46px; transform: rotate(-12deg); }
+  .bb-star-tr { top: -14px; right: 16px; width: 42px; height: 42px; transform: rotate(14deg); }
+  .bb-leaf {
+    position: absolute;
+    bottom: -8px;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 4px rgba(14, 66, 34, 0.35));
+    z-index: 25;
+  }
+  .bb-leaf-bl { left: -4px; width: 68px; height: 46px; }
+  .bb-leaf-br { right: -4px; width: 68px; height: 46px; transform: scaleX(-1); }
+
+  /* 黑板主标题：纯白 + 亮黄强调，手机列表尺寸 1 秒读懂 */
+  .main-title {
+    font-size: 74px;
+    font-weight: 900;
+    line-height: 1.12;
+    color: #ffffff;
+    letter-spacing: 2px;
+    text-shadow:
+      0 5px 0 #0a361d,
+      0 9px 16px rgba(5, 32, 16, 0.45);
+  }
+  .main-title mark {
+    background: none;
+    color: #ffe24a;
+    padding: 0 2px;
+    text-shadow:
+      0 5px 0 #6e3d00,
+      0 9px 16px rgba(40, 24, 0, 0.42);
+  }
+  .chalk-underline {
+    margin-top: 8px;
+    width: 340px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+
+  /* 4. 中下部紧凑三段内容舞台（y=366px ~ 1602px，紧接小朋友下方云带，底缘留 58px 校园跑道草地收底） */
+  .main-stage {
+    position: absolute;
+    top: 366px;
+    left: 34px;
+    right: 34px;
+    bottom: 58px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 22;
+  }
+
+  /* 一句话用途暖黄胶囊条：承接黑板与右上小朋友，消除悬空感 */
+  .purpose-row {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .spark-marks {
+    width: 32px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+  .purpose-pill {
+    max-width: 1050px;
+    height: 58px;
+    padding: 0 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #fff9c4 0%, #ffea7d 100%);
+    border: 3px solid #ffffff;
+    box-shadow:
+      0 6px 0 #e6b836,
+      0 10px 20px rgba(24, 92, 152, 0.20);
+  }
+  .purpose-pill span {
+    font-size: 31px;
+    font-weight: 900;
+    color: #164428;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 代表性实机画面卡：直接嵌入 16:9 原始高清截图，白粗圆角边框，零裁切零错字 */
+  .shot-card {
+    flex-shrink: 0;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 11px;
+    border: 3px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 14px 30px rgba(22, 92, 152, 0.24),
+      0 3px 0 rgba(164, 210, 245, 0.9);
+  }
+  .shot-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 17px;
+    overflow: hidden;
+    background: #eaf5fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shot-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #f5faff;
+  }
+  .shot-placeholder {
+    font-size: 32px;
+    font-weight: 800;
+    color: #547a99;
+    letter-spacing: 1px;
+  }
+
+  /* 卖点卡区：严格 2 列 × 3 行（6 格），暖奶油白轻立体卡片，配色呼应蓝天/黑板绿/暖阳黄 */
+  .feature-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 13px 16px;
+  }
+
+  .feature-card {
+    position: relative;
+    background: rgba(255, 254, 248, 0.95);
+    border-radius: 22px;
+    border: 3px solid #7ec4f8;
+    box-shadow:
+      0 5px 0 rgba(95, 174, 232, 0.42),
+      0 10px 18px rgba(22, 86, 138, 0.14);
+    padding: 14px 20px 14px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    overflow: hidden;
+  }
+  .feature-card.accent-green {
+    border-color: #74ce8d;
+    box-shadow:
+      0 5px 0 rgba(78, 184, 110, 0.40),
+      0 10px 18px rgba(22, 102, 58, 0.13);
+  }
+  .feature-card.accent-yellow {
+    border-color: #f6c94c;
+    box-shadow:
+      0 5px 0 rgba(232, 178, 36, 0.42),
+      0 10px 18px rgba(138, 92, 10, 0.13);
+  }
+
+  .feature-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .feature-badge {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 900;
+    background: linear-gradient(180deg, #56b3ff 0%, #2c8ee8 100%);
+    color: #ffffff;
+    box-shadow: 0 3px 6px rgba(44, 142, 232, 0.30);
+  }
+  .feature-card.accent-green .feature-badge {
+    background: linear-gradient(180deg, #52cc76 0%, #2aa452 100%);
+    box-shadow: 0 3px 6px rgba(42, 164, 82, 0.30);
+  }
+  .feature-card.accent-yellow .feature-badge {
+    background: linear-gradient(180deg, #ffca3a 0%, #eba010 100%);
+    color: #4a2600;
+    box-shadow: 0 3px 6px rgba(235, 160, 16, 0.30);
+  }
+
+  /* 卖点卡短标题：高对比加粗，手机列表尺寸清晰可辨 */
+  .feature-title {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.14;
+    color: #13364c;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 卖点卡一行说明：精炼紧凑，手机点开尺寸清晰无折行截断 */
+  .feature-desc {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.28;
+    color: #3a596e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <!-- 左上固定品牌角标 -->
+    <div class="brand-pill">
+      <img src="./avatar-ketangwandiansha-transparent.png" alt="课堂玩点啥" />
+      <span id="brandName">课堂玩点啥</span>
+    </div>
+
+    <!-- 1. 产品标题（立体木框黑板大标题，一句话或精炼双行讲清产品） -->
+    <div class="blackboard-wrap">
+      <div class="blackboard-frame">
+        <!-- 四角卡通小装饰：亮黄星 + 嫩绿叶 -->
+        <svg class="bb-star bb-star-tl" viewBox="0 0 48 48" fill="none">
+          <path d="M24 3L29.8 15.4L43.4 17.2L33.4 26.7L35.9 40.2L24 33.7L12.1 40.2L14.6 26.7L4.6 17.2L18.2 15.4L24 3Z" fill="#ffe14d" stroke="#d48800" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <svg class="bb-star bb-star-tr" viewBox="0 0 48 48" fill="none">
+          <path d="M24 3L29.8 15.4L43.4 17.2L33.4 26.7L35.9 40.2L24 33.7L12.1 40.2L14.6 26.7L4.6 17.2L18.2 15.4L24 3Z" fill="#ffe14d" stroke="#d48800" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <svg class="bb-leaf bb-leaf-bl" viewBox="0 0 72 48" fill="none">
+          <path d="M12 42C6 26 14 10 34 8C34 26 24 38 12 42Z" fill="#6fd64d" stroke="#227a2d" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M22 44C26 28 40 20 62 24C52 38 36 44 22 44Z" fill="#4fbf3d" stroke="#1e6f28" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <svg class="bb-leaf bb-leaf-br" viewBox="0 0 72 48" fill="none">
+          <path d="M12 42C6 26 14 10 34 8C34 26 24 38 12 42Z" fill="#6fd64d" stroke="#227a2d" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M22 44C26 28 40 20 62 24C52 38 36 44 22 44Z" fill="#4fbf3d" stroke="#1e6f28" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="blackboard-surface">
+          <h1 class="main-title" id="mainTitle">英语单词<br/>同屏<mark>PK</mark>小游戏</h1>
+          <svg class="chalk-underline" viewBox="0 0 340 12" fill="none">
+            <path d="M10 9C110 2 230 2 330 7" stroke="#ffe24a" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中下部紧凑主舞台：一句话用途胶囊 → 代表性实机画面 → 2×3 卖点卡 -->
+    <main class="main-stage">
+      <section class="purpose-row">
+        <svg class="spark-marks" viewBox="0 0 32 36" fill="none">
+          <path d="M24 6L12 15" stroke="#fff8c2" stroke-width="5" stroke-linecap="round"/>
+          <path d="M26 24L10 26" stroke="#ffdf52" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="purpose-pill">
+          <span id="purposeLine">1~9年级背诵抽词默写 · 教室大屏1~4人同屏抢答</span>
+        </div>
+        <svg class="spark-marks" viewBox="0 0 32 36" fill="none" style="transform: scaleX(-1);">
+          <path d="M24 6L12 15" stroke="#fff8c2" stroke-width="5" stroke-linecap="round"/>
+          <path d="M26 24L10 26" stroke="#ffdf52" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </section>
+
+      <!-- 2. 代表性实机画面：直接嵌入原始高清截图 -->
+      <section class="shot-card">
+        <div class="shot-frame" id="shotFrame">
+          <div class="shot-placeholder">请传入代表性原始 HTML 实机截图（16:9）</div>
+        </div>
+      </section>
+
+      <!-- 3. 卖点卡区：严格 2 列 × 3 行（6 格），短标题 + 一行说明 -->
+      <section class="feature-grid" id="featureGrid"></section>
+    </main>
+  </div>
+
+  <script>
+    /** 商品首图默认配置（按商品 product-brief.md 动态注入） */
+    const DEFAULT_COVER_CONFIG = {
+      bgImage: "./bg-cover-compact-3x4.jpg",       // 默认校园插画底图；可替换为当前商品 AI 生成的专属无字 3:4 氛围底图
+      brandName: "课堂玩点啥",                       // 左上固定品牌名
+      mainTitleHtml: "英语单词<br/>同屏<mark>PK</mark>小游戏", // 黑板大标题（建议 2 行内，每行 4～8 字；可用 <mark> 亮黄强调）
+      titleFontSize: 74,                           // 单行或短双行建议 70～82，较长双行建议 60～68
+      purposeLine: "1~9年级背诵抽词默写 · 教室大屏1~4人同屏抢答", // 暖黄胶囊一句话讲清产品用途与场景
+      screenshot: "",                              // 代表性原始高清实机截图路径（16:9）
+      screenshotAlt: "代表性实机画面",
+      features: [
+        { badge: "1", title: "三大互动玩法", desc: "单词赛跑、打地鼠、拼写挑战自由切换", accent: "blue" },
+        { badge: "2", title: "背诵抽词默写", desc: "支持中英切换、原地核对与一键开赛", accent: "green" },
+        { badge: "3", title: "内置海量词表", desc: "覆盖1~9年级单元词表，支持自由导入", accent: "yellow" },
+        { badge: "4", title: "1~4人同屏PK", desc: "底部大按钮防遮挡，低年级操作更顺手", accent: "blue" },
+        { badge: "5", title: "课堂控场省心", desc: "防抢答冷却、切屏暂停与双外观主题", accent: "green" },
+        { badge: "6", title: "离线免安装用", desc: "拷进U盘带进教室，浏览器全屏即开", accent: "yellow" }
+      ]
+    };
+
+    /**
+     * 安全转义纯文本，防止意外插入 HTML 标签
+     * @param {string} text 原始文本
+     */
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /**
+     * 渲染 2 列 × 3 行卖点卡（固定 6 格：短标题 + 一行说明）
+     * @param {Array<{badge?: string, icon?: string, title: string, desc: string, accent?: string}>} items 卖点列表
+     */
+    function renderFeatures(items) {
+      const grid = document.getElementById("featureGrid");
+      const accents = ["blue", "green", "yellow", "blue", "green", "yellow"];
+      const list = Array.isArray(items) ? items.slice(0, 6) : [];
+      grid.innerHTML = list.map((item, idx) => {
+        const accent = item.accent || accents[idx % accents.length];
+        const accentClass = accent === "blue" ? "" : ` accent-${accent}`;
+        const badgeText = item.badge || item.icon || String(idx + 1);
+        return `
+          <article class="feature-card${accentClass}">
+            <div class="feature-head">
+              <span class="feature-badge">${escapeHtml(badgeText)}</span>
+              <h2 class="feature-title">${escapeHtml(item.title || "")}</h2>
+            </div>
+            <p class="feature-desc">${escapeHtml(item.desc || "")}</p>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /**
+     * 应用商品首图配置（支持 scripts/capture-html.mjs 通过 injectConfig 动态注入）
+     * @param {Record<string, any>} cfg 配置对象
+     */
+    window.applyTemplateConfig = function applyTemplateConfig(cfg = {}) {
+      const merged = { ...DEFAULT_COVER_CONFIG, ...cfg };
+      const canvas = document.getElementById("canvas");
+
+      // 支持替换商品专属 AI 生成的无字 3:4 氛围底图
+      if (merged.bgImage) {
+        canvas.style.backgroundImage = `url("${String(merged.bgImage).replace(/"/g, '\\"')}")`;
+      }
+
+      document.getElementById("brandName").textContent = merged.brandName || "课堂玩点啥";
+
+      // 黑板大标题（支持 mainTitleHtml 含 <br/> 与 <mark>，兼容纯文本 title）
+      const titleEl = document.getElementById("mainTitle");
+      if (merged.mainTitleHtml) {
+        titleEl.innerHTML = merged.mainTitleHtml;
+      } else if (merged.title) {
+        titleEl.textContent = merged.title;
+      }
+      if (merged.titleFontSize) {
+        titleEl.style.fontSize = `${Number(merged.titleFontSize)}px`;
+      }
+
+      // 暖黄用途胶囊（兼容 purposeLine / subtitle / kicker）
+      const purposeText = merged.purposeLine || merged.subtitle || merged.kicker || "";
+      document.getElementById("purposeLine").textContent = purposeText;
+
+      // 代表性实机画面（直接嵌入原始 16:9 截图）
+      const shotFrame = document.getElementById("shotFrame");
+      if (merged.screenshot) {
+        shotFrame.innerHTML = `<img src="${escapeHtml(merged.screenshot)}" alt="${escapeHtml(merged.screenshotAlt || "代表性实机画面")}" />`;
+      }
+
+      // 2 列 × 3 行卖点卡
+      renderFeatures(merged.features);
+    };
+
+    window.applyTemplateConfig(DEFAULT_COVER_CONFIG);
+  </script>
+</body>
+</html>
