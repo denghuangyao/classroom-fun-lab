@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>课堂玩点啥｜推流笔记痛点封面母版（1242×1660，支持单图 / 双图 / 三玩法拼图）</title>
+<title>课堂玩点啥｜推流笔记高点击封面母版（1242×1660，支持 poster / spotlight / single / stack2 / trio）</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -12,194 +12,373 @@
     font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
   }
 
-  /* 推流笔记封面遵循高自由度、弱广告感原则：内置 5 套清爽主题底色，日更双更轻松错开视觉 */
+  /* =========================================================
+     画布与主题系统：高对比、轻广告感、信息流一眼跳出
+     支持 theme: yellow | chalk | cream | sky | festive | coral | vivid
+     支持 bgImage 自定义氛围底图
+     ========================================================= */
   .canvas {
     position: relative;
     width: 1242px;
     height: 1660px;
-    padding: 44px 48px 46px;
+    padding: 40px 42px 42px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 24px;
+    gap: 20px;
     overflow: hidden;
-    background: linear-gradient(180deg, #fff6c8 0%, #fffdf2 58%, #f2f9ff 100%);
-    color: #1f2f3f;
+    background:
+      radial-gradient(circle at 86% 12%, rgba(255, 210, 63, 0.42) 0%, transparent 36%),
+      radial-gradient(circle at 12% 88%, rgba(114, 206, 255, 0.30) 0%, transparent 38%),
+      linear-gradient(180deg, #fff1a8 0%, #fffbe6 52%, #eef7ff 100%);
+    color: #162b40;
+  }
+
+  .canvas.has-bg-image {
+    background-size: cover;
+    background-position: center;
   }
 
   .canvas.theme-chalk {
     background:
-      radial-gradient(circle at 85% 15%, rgba(255, 224, 102, 0.22) 0%, transparent 38%),
-      linear-gradient(180deg, #1d5c3b 0%, #16482e 55%, #1c5738 100%);
+      radial-gradient(circle at 85% 14%, rgba(255, 224, 102, 0.28) 0%, transparent 38%),
+      linear-gradient(180deg, #165936 0%, #104228 56%, #185334 100%);
     color: #ffffff;
   }
 
   .canvas.theme-cream {
     background:
-      radial-gradient(circle at 12% 10%, rgba(255, 224, 102, 0.35) 0%, transparent 32%),
-      radial-gradient(circle at 88% 92%, rgba(135, 206, 250, 0.28) 0%, transparent 36%),
-      #fffef8;
-    color: #1c3144;
+      radial-gradient(circle at 14% 10%, rgba(255, 215, 79, 0.38) 0%, transparent 34%),
+      radial-gradient(circle at 88% 92%, rgba(122, 204, 255, 0.32) 0%, transparent 36%),
+      #fffef7;
+    color: #182f44;
   }
 
   .canvas.theme-sky {
     background:
-      radial-gradient(circle at 12% 12%, rgba(255, 255, 255, 0.65) 0%, transparent 30%),
-      radial-gradient(circle at 88% 18%, rgba(255, 240, 170, 0.35) 0%, transparent 32%),
-      linear-gradient(180deg, #c6e8ff 0%, #e7f6ff 42%, #f4fbff 76%, #eefaf4 100%);
-    color: #143654;
+      radial-gradient(circle at 14% 10%, rgba(255, 255, 255, 0.72) 0%, transparent 30%),
+      radial-gradient(circle at 88% 16%, rgba(255, 232, 130, 0.45) 0%, transparent 34%),
+      linear-gradient(180deg, #9ed9ff 0%, #d9f1ff 42%, #f1faff 76%, #e7f9f0 100%);
+    color: #103252;
   }
 
-  /* 新增节日红金主题：适配元旦/新年/庆典类笔记封面 */
   .canvas.theme-festive {
     background:
-      radial-gradient(circle at 82% 12%, rgba(255, 223, 128, 0.22) 0%, transparent 38%),
-      radial-gradient(circle at 16% 88%, rgba(255, 180, 90, 0.16) 0%, transparent 40%),
-      linear-gradient(180deg, #9b2226 0%, #831b1f 56%, #6e1518 100%);
+      radial-gradient(circle at 82% 12%, rgba(255, 223, 128, 0.28) 0%, transparent 38%),
+      radial-gradient(circle at 16% 88%, rgba(255, 180, 90, 0.20) 0%, transparent 40%),
+      linear-gradient(180deg, #a61c24 0%, #87161c 56%, #6b1015 100%);
     color: #ffffff;
   }
 
-  /* 上图下文翻转布局（增加日更版式多样性） */
+  /* 新增高饱和亮橙活力主题：刷信息流极强视觉抢眼 */
+  .canvas.theme-coral {
+    background:
+      radial-gradient(circle at 84% 10%, rgba(255, 244, 179, 0.38) 0%, transparent 36%),
+      linear-gradient(180deg, #ff7a2f 0%, #ff9b42 36%, #fff5e4 78%, #fffdf8 100%);
+    color: #1f2532;
+  }
+
+  /* 新增深蓝荧光主题：极强反差感，突出彩色游戏大屏画面 */
+  .canvas.theme-vivid {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(77, 171, 247, 0.34) 0%, transparent 38%),
+      radial-gradient(circle at 86% 85%, rgba(255, 212, 59, 0.22) 0%, transparent 40%),
+      linear-gradient(180deg, #102a5c 0%, #163b7a 52%, #0e244c 100%);
+    color: #ffffff;
+  }
+
   .canvas.layout-bottom-text {
     flex-direction: column-reverse;
   }
 
-  /* 多玩法拼图模式下收紧顶部间距，给 2~3 个游戏开赛界面留出充足高度 */
   .canvas.is-collage {
-    padding: 36px 42px 36px;
-    gap: 18px;
+    padding: 34px 38px 34px;
+    gap: 16px;
   }
 
-  /* 轻巧云朵/星星氛围装饰（仅作为柔光背景，绝不遮挡正文） */
+  /* =========================================================
+     王炸模式 poster：满幅动态画面 + 顶部/底部强对比压图大字
+     ========================================================= */
+  .canvas.mode-poster {
+    padding: 0;
+    gap: 0;
+    background: #0d1f3c;
+    color: #ffffff;
+  }
+  .poster-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .poster-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* 上下柔暗渐层，保证满屏画面的同时文字 1 秒清晰炸眼 */
+  .poster-scrim-top {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 540px;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(10, 22, 46, 0.86) 0%, rgba(10, 22, 46, 0.62) 52%, rgba(10, 22, 46, 0) 100%);
+    pointer-events: none;
+  }
+  .poster-scrim-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 330px;
+    z-index: 1;
+    background: linear-gradient(0deg, rgba(10, 22, 46, 0.88) 0%, rgba(10, 22, 46, 0.48) 54%, rgba(10, 22, 46, 0) 100%);
+    pointer-events: none;
+  }
+  .poster-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 40px 44px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .poster-middle-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* 轻装饰星点 */
   .bg-deco {
     position: absolute;
     pointer-events: none;
     z-index: 0;
   }
   .bg-star-1 {
-    right: 36px;
-    top: 138px;
+    right: 34px;
+    top: 130px;
     font-size: 40px;
     opacity: 0.72;
     color: #ffc93c;
     text-shadow: 0 4px 10px rgba(255, 193, 7, 0.35);
   }
-  .bg-star-2 {
-    left: 28px;
-    top: 230px;
-    font-size: 28px;
-    opacity: 0.55;
-    color: #ff9f43;
-  }
+  .mode-poster .bg-deco { display: none; }
 
   .text-zone,
   .visual-zone {
     position: relative;
-    z-index: 1;
+    z-index: 2;
   }
 
-  /* 顶部场景气泡 + 右上轻巧小角标（绝不做成巨大硬广 Logo） */
+  /* =========================================================
+     顶部产品身份栏（1 秒看懂这是什么产品）+ 右上轻巧品牌角标
+     ========================================================= */
   .meta-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
   }
+
   .hook-pill {
     display: inline-flex;
     align-items: center;
+    gap: 10px;
     padding: 11px 26px;
     border-radius: 999px;
-    background: linear-gradient(135deg, #2d5be3 0%, #3d6bf0 100%);
+    background: linear-gradient(135deg, #ff4d2e 0%, #ff731d 100%);
     color: #ffffff;
-    font-size: 28px;
+    font-size: 29px;
     font-weight: 900;
-    letter-spacing: 1px;
-    box-shadow: 0 8px 18px rgba(45, 91, 227, 0.24);
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 18px rgba(255, 77, 46, 0.30);
+    border: 2.5px solid rgba(255, 255, 255, 0.92);
+    max-width: 870px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .theme-chalk .hook-pill,
-  .theme-festive .hook-pill {
-    background: linear-gradient(180deg, #ffe885 0%, #f7cb45 100%);
-    color: #4a2400;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+  .theme-festive .hook-pill,
+  .theme-vivid .hook-pill,
+  .mode-poster .hook-pill {
+    background: linear-gradient(180deg, #ffe76e 0%, #ffc426 100%);
+    color: #3d1d00;
+    border-color: #fff9db;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+  }
+  .theme-coral .hook-pill {
+    background: #1a2b4c;
+    color: #ffe878;
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 8px 18px rgba(26, 43, 76, 0.25);
   }
 
   .mini-brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 7px 20px 7px 12px;
+    gap: 8px;
+    padding: 6px 18px 6px 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.90);
     box-shadow: 0 6px 14px rgba(20, 62, 102, 0.10);
+    flex-shrink: 0;
   }
   .theme-chalk .mini-brand,
-  .theme-festive .mini-brand {
-    background: rgba(255, 255, 255, 0.16);
-    border: 1.5px solid rgba(255, 255, 255, 0.24);
+  .theme-festive .mini-brand,
+  .theme-vivid .mini-brand,
+  .mode-poster .mini-brand {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 255, 255, 0.32);
     box-shadow: none;
   }
   .mini-brand img {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     object-fit: contain;
   }
   .mini-brand span {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 800;
     color: #1f3c58;
   }
   .theme-chalk .mini-brand span,
-  .theme-festive .mini-brand span {
+  .theme-festive .mini-brand span,
+  .theme-vivid .mini-brand span,
+  .mode-poster .mini-brand span {
     color: #fff8d6;
   }
 
-  /* 强焦点痛点大字标题（手机双列缩略图 1 秒读懂） */
+  /* =========================================================
+     强焦点立体大字主标题 + 一眼看懂产品的身份条
+     ========================================================= */
   .text-zone {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     flex-shrink: 0;
   }
   .is-collage .text-zone {
-    gap: 12px;
+    gap: 10px;
   }
+
   .pain-headline {
-    font-size: 90px;
+    font-size: 96px;
     font-weight: 900;
-    line-height: 1.14;
+    line-height: 1.12;
     letter-spacing: 1px;
+    color: #13253a;
   }
+  .theme-coral .pain-headline {
+    color: #ffffff;
+    text-shadow: 0 6px 0 rgba(164, 48, 0, 0.45), 0 12px 24px rgba(130, 35, 0, 0.25);
+  }
+  .theme-chalk .pain-headline,
+  .theme-festive .pain-headline,
+  .theme-vivid .pain-headline,
+  .mode-poster .pain-headline {
+    color: #ffffff;
+    text-shadow: 0 6px 0 rgba(8, 20, 42, 0.55), 0 14px 28px rgba(0, 0, 0, 0.42);
+  }
+
+  /* 高冲击立体描边大字模式（手机双列缩略图 0.5 秒炸眼） */
+  .pain-headline.style-impact {
+    font-size: 102px;
+    line-height: 1.10;
+    -webkit-text-stroke: 3px rgba(15, 31, 56, 0.85);
+    paint-order: stroke fill;
+    text-shadow: 0 7px 0 rgba(15, 31, 56, 0.35), 0 14px 24px rgba(15, 31, 56, 0.20);
+  }
+  .theme-chalk .pain-headline.style-impact,
+  .theme-festive .pain-headline.style-impact,
+  .theme-vivid .pain-headline.style-impact,
+  .mode-poster .pain-headline.style-impact {
+    -webkit-text-stroke: 5px rgba(10, 22, 46, 0.92);
+    text-shadow: 0 8px 0 rgba(10, 22, 46, 0.72), 0 16px 32px rgba(0, 0, 0, 0.52);
+  }
+
   .is-collage .pain-headline {
-    font-size: 84px;
-    line-height: 1.13;
+    font-size: 86px;
+    line-height: 1.12;
   }
+
   .pain-headline .accent {
-    color: #2554e6;
-    background: linear-gradient(180deg, transparent 60%, rgba(255, 221, 87, 0.92) 60%, rgba(255, 221, 87, 0.92) 94%, transparent 94%);
-    padding: 0 6px;
-    border-radius: 6px;
+    color: #ff3b1f;
+    background: linear-gradient(180deg, transparent 58%, rgba(255, 224, 71, 0.96) 58%, rgba(255, 224, 71, 0.96) 95%, transparent 95%);
+    padding: 0 8px;
+    border-radius: 8px;
+  }
+  .theme-coral .pain-headline .accent {
+    color: #ffe94d;
+    background: none;
+    text-shadow: 0 6px 0 rgba(145, 36, 0, 0.65);
   }
   .theme-chalk .pain-headline .accent,
-  .theme-festive .pain-headline .accent {
-    color: #ffe066;
+  .theme-festive .pain-headline .accent,
+  .theme-vivid .pain-headline .accent,
+  .mode-poster .pain-headline .accent {
+    color: #ffe14d;
     background: none;
     text-decoration: underline;
-    text-decoration-color: rgba(255, 224, 102, 0.65);
-    text-underline-offset: 10px;
+    text-decoration-thickness: 10px;
+    text-decoration-color: rgba(255, 107, 43, 0.92);
+    text-underline-offset: 8px;
+  }
+
+  /* 直白产品身份条：强制补足“这是什么产品/适用谁/怎么玩” */
+  .product-identity-bar {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-self: flex-start;
+    padding: 10px 24px;
+    border-radius: 18px;
+    background: #142a4a;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.25;
+    box-shadow: 0 10px 20px rgba(20, 42, 74, 0.22);
+    border: 2.5px solid rgba(255, 255, 255, 0.9);
+  }
+  .product-identity-bar .id-dot {
+    color: #ffd43b;
+  }
+  .theme-chalk .product-identity-bar,
+  .theme-festive .product-identity-bar,
+  .theme-vivid .product-identity-bar,
+  .mode-poster .product-identity-bar {
+    background: rgba(255, 255, 255, 0.96);
+    color: #132c4c;
+    border-color: #ffe066;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+  }
+  .theme-chalk .product-identity-bar .id-dot,
+  .theme-festive .product-identity-bar .id-dot,
+  .theme-vivid .product-identity-bar .id-dot,
+  .mode-poster .product-identity-bar .id-dot {
+    color: #ff5a1f;
   }
 
   .sub-line {
-    font-size: 36px;
-    font-weight: 800;
-    line-height: 1.32;
-    opacity: 0.9;
-  }
-  .is-collage .sub-line {
     font-size: 34px;
+    font-weight: 800;
+    line-height: 1.3;
+    opacity: 0.92;
   }
+  .theme-coral .sub-line { color: #3a1900; opacity: 0.95; }
 
-  /* 核心视觉区 */
+  /* =========================================================
+     核心视觉区
+     ========================================================= */
   .visual-zone {
     flex: 1;
     min-height: 0;
@@ -209,7 +388,153 @@
     gap: 16px;
   }
 
-  /* ========== 模式 1：single（单张主图） ========== */
+  /* 拟真教室教学一体机/大屏外壳（让老师 0.5 秒代入“教室投屏直接用”） */
+  .smartboard-bezel {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(180deg, #222a36 0%, #151b24 100%);
+    border-radius: 28px;
+    padding: 16px 16px 26px;
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    box-shadow:
+      0 22px 44px rgba(12, 30, 56, 0.28),
+      inset 0 2px 3px rgba(255, 255, 255, 0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .smartboard-bezel::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    width: 96px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .smartboard-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0d1624;
+  }
+  .smartboard-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ========== 画面看点指引气泡（直接把产品亮点指在画面上！） ========== */
+  .callout-badge {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ff3b1f 0%, #ff6a1f 100%);
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 900;
+    white-space: nowrap;
+    border: 3.5px solid #ffffff;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.34);
+    letter-spacing: 0.5px;
+  }
+  .callout-badge.c-yellow {
+    background: linear-gradient(180deg, #ffe85e 0%, #ffbe1a 100%);
+    color: #3d1c00;
+    border-color: #ffffff;
+  }
+  .callout-badge.c-blue {
+    background: linear-gradient(135deg, #1d5eff 0%, #3b82f6 100%);
+    color: #ffffff;
+  }
+  .callout-badge.c-green {
+    background: linear-gradient(135deg, #12a150 0%, #1ec965 100%);
+    color: #ffffff;
+  }
+
+  /* ========== 模式 1：spotlight（教室大屏全景 + 底部 1~2 个高清局部特写卡） ========== */
+  .spotlight-stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+  }
+  .zoom-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .zoom-row.single-zoom {
+    grid-template-columns: 1fr;
+  }
+  .zoom-card {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 22px;
+    padding: 11px 12px 12px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 14px 28px rgba(15, 48, 86, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .zoom-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 4px;
+  }
+  .zoom-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff4d2e 0%, #ff7828 100%);
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .zoom-tag.z-blue { background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); }
+  .zoom-tag.z-green { background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); }
+  .zoom-tag.z-purple { background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%); }
+  .zoom-desc {
+    font-size: 23px;
+    font-weight: 900;
+    color: #1c3550;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zoom-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 310px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #edf5fc;
+  }
+  .zoom-row.single-zoom .zoom-img-wrap {
+    height: 330px;
+  }
+  .zoom-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ========== 模式 2：single（高占比单图，默认占满视觉中心，支持 smartboard 外壳与 crop 放大） ========== */
   .single-stage {
     flex: 1;
     min-height: 0;
@@ -223,9 +548,9 @@
     min-height: 0;
     background: #ffffff;
     border-radius: 30px;
-    padding: 14px;
-    border: 3px solid rgba(31, 60, 88, 0.12);
-    box-shadow: 0 20px 40px rgba(21, 56, 86, 0.16);
+    padding: 12px;
+    border: 3px solid rgba(31, 60, 88, 0.14);
+    box-shadow: 0 22px 42px rgba(21, 56, 86, 0.18);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -233,58 +558,57 @@
   }
   .screen-frame.contain {
     flex: 0 1 auto;
-    max-height: 820px;
+    max-height: 920px;
   }
   .theme-chalk .screen-frame,
-  .theme-festive .screen-frame {
-    border-color: rgba(255, 232, 148, 0.55);
-    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.30);
+  .theme-festive .screen-frame,
+  .theme-vivid .screen-frame {
+    border-color: rgba(255, 232, 148, 0.65);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
   }
   .screen-frame img {
     width: 100%;
     height: 100%;
-    border-radius: 18px;
+    border-radius: 20px;
     object-fit: cover;
     display: block;
   }
   .screen-frame.contain img {
     width: 100%;
     height: auto;
-    max-height: 784px;
+    max-height: 890px;
     object-fit: contain;
     background: #f5f9fc;
   }
 
-  /* ========== 模式 2 / 3：多玩法开赛拼图（trio：1大2小 / stack2：上下双图） ========== */
+  /* ========== 模式 3 / 4：stack2（上下双图）与 trio（1大2小） ========== */
   .collage-stage {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 18px;
+    gap: 16px;
   }
-
   .collage-card {
     position: relative;
     background: rgba(255, 255, 255, 0.98);
     border-radius: 24px;
-    padding: 11px 12px 12px;
+    padding: 10px 12px 12px;
     border: 2.5px solid rgba(255, 255, 255, 0.98);
-    box-shadow: 0 14px 30px rgba(20, 72, 122, 0.15);
+    box-shadow: 0 14px 30px rgba(20, 72, 122, 0.16);
     display: flex;
     flex-direction: column;
     gap: 8px;
     min-height: 0;
   }
   .theme-chalk .collage-card,
-  .theme-festive .collage-card {
+  .theme-festive .collage-card,
+  .theme-vivid .collage-card {
     background: rgba(255, 252, 244, 0.98);
     border-color: rgba(255, 224, 128, 0.65);
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.30);
   }
-
-  /* 卡片顶部精巧栏：左彩色胶囊模式名 + 右圆点核心亮点（类似参考图 2 的高可读设计） */
   .collage-card-head {
     display: flex;
     align-items: center;
@@ -299,33 +623,20 @@
     align-items: center;
     padding: 5px 18px;
     border-radius: 999px;
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 900;
     color: #ffffff;
     background: linear-gradient(135deg, #e53935 0%, #f05a4f 100%);
     flex-shrink: 0;
-    letter-spacing: 0.5px;
     box-shadow: 0 4px 10px rgba(229, 57, 53, 0.22);
   }
-  .mode-pill.pill-blue {
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
-  }
-  .mode-pill.pill-purple {
-    background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
-    box-shadow: 0 4px 10px rgba(109, 40, 217, 0.22);
-  }
-  .mode-pill.pill-green {
-    background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
-    box-shadow: 0 4px 10px rgba(22, 163, 74, 0.22);
-  }
-  .mode-pill.pill-orange {
-    background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
-    box-shadow: 0 4px 10px rgba(234, 88, 12, 0.22);
-  }
+  .mode-pill.pill-blue { background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); }
+  .mode-pill.pill-purple { background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%); }
+  .mode-pill.pill-green { background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); }
+  .mode-pill.pill-orange { background: linear-gradient(135deg, #ea580c 0%, #f97316 100%); }
 
   .mode-hint {
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 800;
     color: #2c4a66;
     white-space: nowrap;
@@ -359,7 +670,6 @@
     display: block;
   }
 
-  /* trio 布局：上方 1 张 16:9 满宽主赛场 + 下方 2 张并排 16:9 游戏开赛界面（3 种模式同框！） */
   .collage-trio-bottom {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -371,18 +681,9 @@
     border-radius: 20px;
     gap: 7px;
   }
-  .collage-trio-bottom .mode-pill {
-    font-size: 20px;
-    padding: 4px 14px;
-  }
-  .collage-trio-bottom .mode-hint {
-    font-size: 19px;
-  }
-  .collage-trio-bottom .collage-img-wrap {
-    border-radius: 12px;
-  }
+  .collage-trio-bottom .mode-pill { font-size: 20px; padding: 4px 14px; }
+  .collage-trio-bottom .mode-hint { font-size: 19px; }
 
-  /* stack2 布局：上下两张饱满横屏截图卡片，按 16:9 自然撑满 */
   .collage-stack2 {
     flex: 1;
     min-height: 0;
@@ -391,35 +692,26 @@
     justify-content: center;
     gap: 16px;
   }
-  .collage-stack2 .collage-card {
-    width: 100%;
-    margin: 0 auto;
-  }
   .collage-stack2 .collage-img-wrap {
     aspect-ratio: 16 / 9;
-    max-height: 446px;
-    width: 100%;
-  }
-  .collage-stack2 .collage-img-wrap img {
-    object-fit: contain;
-    background: transparent;
+    max-height: 460px;
   }
 
-  /* 角落单点浮标（如“免安装 · 断网可用”），贴在主图右上或右下，克制不挡核心内容 */
+  /* 角落单点吸睛浮标 */
   .float-sticker {
     position: absolute;
     right: 18px;
     top: 16px;
-    padding: 10px 24px;
+    padding: 11px 24px;
     border-radius: 16px;
-    background: linear-gradient(135deg, #ff6b35 0%, #f2551f 100%);
+    background: linear-gradient(135deg, #ff3b1f 0%, #ff6a1f 100%);
     color: #ffffff;
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 900;
-    box-shadow: 0 10px 20px rgba(242, 85, 31, 0.35);
-    border: 2.5px solid #ffffff;
+    box-shadow: 0 10px 22px rgba(242, 65, 31, 0.40);
+    border: 3px solid #ffffff;
     transform: rotate(2deg);
-    z-index: 3;
+    z-index: 5;
   }
   .single-stage .float-sticker {
     top: auto;
@@ -427,14 +719,16 @@
     right: 24px;
     transform: rotate(-2deg);
   }
-  .theme-festive .float-sticker {
-    background: linear-gradient(180deg, #ffe26a 0%, #f5be2e 100%);
-    color: #4f2600;
+  .theme-festive .float-sticker,
+  .theme-vivid .float-sticker,
+  .mode-poster .float-sticker {
+    background: linear-gradient(180deg, #ffe259 0%, #ffba1a 100%);
+    color: #4a2000;
     border-color: #fff8db;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.32);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.36);
   }
 
-  /* 底部极简价值标签（3 个短词，均匀铺满底部，不写成商品说明书） */
+  /* 底部极简价值条（可选，不再强制塞满 3 个泛泛而谈的打勾标签） */
   .tags-row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -444,7 +738,7 @@
   .tag-chip {
     padding: 13px 16px;
     border-radius: 18px;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.95);
     border: 2px solid rgba(31, 60, 88, 0.10);
     box-shadow: 0 6px 14px rgba(20, 62, 102, 0.08);
     font-size: 26px;
@@ -454,9 +748,12 @@
     white-space: nowrap;
   }
   .theme-chalk .tag-chip,
-  .theme-festive .tag-chip {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 232, 160, 0.32);
+  .theme-festive .tag-chip,
+  .theme-vivid .tag-chip,
+  .mode-poster .tag-chip {
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    border-color: rgba(255, 232, 160, 0.38);
     box-shadow: none;
     color: #fff8df;
   }
@@ -466,51 +763,109 @@
   <div class="canvas" id="canvas">
     <span class="bg-deco bg-star-1">✦</span>
 
-    <section class="text-zone">
-      <div class="meta-row">
-        <div class="hook-pill" id="hookPill">小学老师备课省心</div>
-        <div class="mini-brand">
-          <img src="./avatar-ketangwandiansha-transparent.png" alt="课堂玩点啥" />
-          <span id="brandName">课堂玩点啥</span>
-        </div>
-      </div>
-      <h1 class="pain-headline" id="headline">复习课，<br/>终于不用<span class="accent">只刷题</span>了！</h1>
-      <p class="sub-line" id="subline">教室大屏直接全屏打开，断网也能带全班玩起来</p>
-    </section>
+    <!-- poster 模式专属满屏底图层（其他模式自动隐藏） -->
+    <div class="poster-bg" id="posterBg" style="display:none;"></div>
+    <div class="poster-scrim-top" id="posterScrimTop" style="display:none;"></div>
+    <div class="poster-scrim-bottom" id="posterScrimBottom" style="display:none;"></div>
 
-    <section class="visual-zone">
-      <div id="stageRoot" class="single-stage"></div>
-      <div class="tags-row" id="tagsRow"></div>
-    </section>
+    <div id="contentShell" style="position:relative; z-index:2; display:flex; flex-direction:column; justify-content:space-between; gap:inherit; width:100%; height:100%;">
+      <section class="text-zone">
+        <div class="meta-row">
+          <div class="hook-pill" id="hookPill">小学数学 · 1~6年级大屏PK</div>
+          <div class="mini-brand" id="miniBrand">
+            <img src="./avatar-ketangwandiansha-transparent.png" alt="课堂玩点啥" />
+            <span id="brandName">课堂玩点啥</span>
+          </div>
+        </div>
+        <h1 class="pain-headline style-impact" id="headline">期末复习课，<br/>学生<span class="accent">抢着上台算</span>！</h1>
+        <div class="product-identity-bar" id="identityBar" style="display:none;"></div>
+        <p class="sub-line" id="subline" style="display:none;"></p>
+      </section>
+
+      <section class="visual-zone" id="visualZone">
+        <div id="stageRoot" class="single-stage"></div>
+        <div class="tags-row" id="tagsRow"></div>
+      </section>
+    </div>
   </div>
 
   <script>
     /**
-     * 推流笔记封面配置（支持 window.applyTemplateConfig 动态注入）
-     * theme 可选：yellow | chalk | cream | sky | festive
-     * layout 可选：top-text | bottom-text
-     * shotsLayout 可选：single（默认兼容旧配置）| trio（1大2小，3种游戏开赛同框）| stack2（上下双图）
+     * 推流笔记高点击封面配置（支持 window.applyTemplateConfig 动态注入）
+     * @param {string} theme 可选：yellow | chalk | cream | sky | festive | coral | vivid
+     * @param {string} shotsLayout 可选：
+     *   - "poster"（推荐爆款：满屏投屏实拍/录屏关键帧 + 强对比立体大字 + 产品身份条 + 看点气泡）
+     *   - "spotlight"（推荐细节款：教室大屏拟真外壳全景 + 底部 1~2 个高清局部 crop 放大特写）
+     *   - "single"（高占比单图，支持 frameStyle:"smartboard" 教室一体机外框与 crop 放大）
+     *   - "stack2"（上下双图对比/双玩法）
+     *   - "trio"（1大2小三玩法，仅在需要合集打包展示时使用）
+     * @param {string} headlineStyle 可选："impact"（默认立体高对比描边）| "clean"
+     * @param {string} frameStyle 可选："smartboard"（拟真教室大屏边框）| "card"（白边框）
+     * @param {string} productIdentity 直白产品身份条（如 "数学课堂PK游戏 · 1~6年级 · 4种玩法 · 断网免装"）
+     * @param {Array<{text:string, x:number, y:number, color?:"red"|"yellow"|"blue"|"green"}>} callouts 贴在主画面上的看点指引气泡（最多2个）
+     * @param {Array<{src:string, tag?:string, desc?:string, color?:string, crop?:{scale:number, x:number, y:number}}>} zooms spotlight 模式下的局部放大特写卡
      */
     const DEFAULT_CONFIG = {
       brandName: "课堂玩点啥",
-      theme: "sky",
+      showBrand: true,
+      theme: "vivid",
+      bgImage: "",
       layout: "top-text",
-      shotsLayout: "single",
-      hookPill: "小学老师课堂实测",
-      headlineHtml: '复习课，<br/>终于不用<span class="accent">只刷题</span>了！',
-      subline: "教室大屏浏览器全屏打开，断网也能直接开赛",
+      shotsLayout: "spotlight",
+      headlineStyle: "impact",
+      frameStyle: "smartboard",
+      hookPill: "小学数学 · 1~6年级课堂大屏",
+      headlineHtml: '治好了孩子<br/>上台<span class="accent">瞎点蒙答案</span>！',
+      productIdentity: "数学PK互动游戏 · 6人同屏抢答 · 断网免装",
+      subline: "",
       shotSrc: "./bg-school-blackboard-3x4.jpg",
+      shotCrop: null,
       shots: [],
-      imageFit: "contain",
-      sticker: "免安装 · 断网可用",
-      tags: ["教室大屏适配", "不用熬夜做PPT", "全班互动超热闹"]
+      zooms: [],
+      callouts: [
+        { text: "← 答错直接锁2秒！", x: 74, y: 74, color: "yellow" }
+      ],
+      imageFit: "cover",
+      sticker: "",
+      tags: []
     };
 
     /**
-     * 创建多玩法拼图中的单张真实截图卡片（顶部「左胶囊标签 + 右圆点卖点」）
-     * @param {{src: string, tag?: string, hint?: string, color?: string}} item 截图配置
-     * @param {string} [stickerText] 可选叠在右上角的浮标
+     * 对图片应用精确局部放大裁切（保留原始像素，绝不 AI 重绘）
+     * @param {HTMLImageElement} img 目标图片元素
+     * @param {{scale?: number, x?: number, y?: number}|null} crop 裁切配置
      */
+    function applyCrop(img, crop) {
+      if (!crop || !(Number(crop.scale) > 1)) return;
+      const x = Number(crop.x ?? 50);
+      const y = Number(crop.y ?? 50);
+      const scale = Number(crop.scale);
+      img.style.objectFit = "cover";
+      img.style.objectPosition = `${x}% ${y}%`;
+      img.style.transformOrigin = `${x}% ${y}%`;
+      img.style.transform = `scale(${scale})`;
+    }
+
+    /**
+     * 在主视觉容器上叠加 1~2 个看点指引气泡（直接把产品亮点标在画面上）
+     * @param {HTMLElement} container 容器元素
+     * @param {Array} callouts 气泡配置数组
+     */
+    function appendCallouts(container, callouts) {
+      if (!Array.isArray(callouts) || callouts.length === 0) return;
+      callouts.slice(0, 2).forEach((c) => {
+        if (!c || !c.text) return;
+        const el = document.createElement("div");
+        const colorCls = c.color && c.color !== "red" ? ` c-${c.color}` : "";
+        el.className = "callout-badge" + colorCls;
+        el.textContent = c.text;
+        el.style.left = `${Number(c.x ?? 50)}%`;
+        el.style.top = `${Number(c.y ?? 50)}%`;
+        container.appendChild(el);
+      });
+    }
+
+    /** 创建拼图单张卡片 */
     function createCollageCard(item, stickerText) {
       const card = document.createElement("div");
       card.className = "collage-card";
@@ -544,6 +899,7 @@
       const img = document.createElement("img");
       img.src = item.src || "";
       img.alt = item.tag || "真实游戏开赛界面";
+      applyCrop(img, item.crop);
       wrap.appendChild(img);
 
       if (stickerText) {
@@ -557,41 +913,178 @@
       return card;
     }
 
+    /** 渲染产品直白身份条（把 " · " 自动渲染为亮色圆点分隔） */
+    function renderIdentityBar(el, text) {
+      el.innerHTML = "";
+      if (!text) {
+        el.style.display = "none";
+        return;
+      }
+      const parts = String(text).split(/\s*[·｜|]\s*/).filter(Boolean);
+      parts.forEach((p, idx) => {
+        if (idx > 0) {
+          const dot = document.createElement("span");
+          dot.className = "id-dot";
+          dot.textContent = "·";
+          el.appendChild(dot);
+        }
+        const span = document.createElement("span");
+        span.textContent = p;
+        el.appendChild(span);
+      });
+      el.style.display = "inline-flex";
+    }
+
     /** 将配置渲染到笔记封面画布 */
     window.applyTemplateConfig = function applyTemplateConfig(userCfg = {}) {
       const cfg = { ...DEFAULT_CONFIG, ...userCfg };
       const shots = Array.isArray(cfg.shots) ? cfg.shots : [];
+      const zooms = Array.isArray(cfg.zooms) ? cfg.zooms : [];
       const shotsLayout =
         cfg.shotsLayout ||
         (shots.length >= 3 ? "trio" : shots.length === 2 ? "stack2" : "single");
       const isCollage = shotsLayout === "trio" || shotsLayout === "stack2";
+      const isPoster = shotsLayout === "poster";
 
       const canvas = document.getElementById("canvas");
+      const shell = document.getElementById("contentShell");
       const classes = ["canvas"];
       if (cfg.theme && cfg.theme !== "yellow") classes.push(`theme-${cfg.theme}`);
-      if (cfg.layout === "bottom-text") classes.push("layout-bottom-text");
+      if (cfg.layout === "bottom-text" && !isPoster) classes.push("layout-bottom-text");
       if (isCollage) classes.push("is-collage");
+      if (isPoster) classes.push("mode-poster");
+      if (cfg.bgImage && !isPoster) {
+        classes.push("has-bg-image");
+        canvas.style.backgroundImage = `url("${cfg.bgImage}")`;
+      } else {
+        canvas.style.backgroundImage = "";
+      }
       canvas.className = classes.join(" ");
 
+      // 切换 poster 满幅容器样式
+      const posterBg = document.getElementById("posterBg");
+      const scrimTop = document.getElementById("posterScrimTop");
+      const scrimBottom = document.getElementById("posterScrimBottom");
+      if (isPoster) {
+        shell.className = "poster-overlay";
+        shell.style.gap = "20px";
+        posterBg.style.display = "block";
+        scrimTop.style.display = "block";
+        scrimBottom.style.display = "block";
+        posterBg.innerHTML = "";
+        const bgImg = document.createElement("img");
+        bgImg.src = (shots[0] && shots[0].src) || cfg.shotSrc || "";
+        bgImg.alt = "课堂实拍或录屏动态封面";
+        applyCrop(bgImg, cfg.shotCrop || (shots[0] && shots[0].crop));
+        posterBg.appendChild(bgImg);
+      } else {
+        shell.className = "";
+        shell.style.gap = "inherit";
+        posterBg.style.display = "none";
+        scrimTop.style.display = "none";
+        scrimBottom.style.display = "none";
+      }
+
+      // 顶部身份标签与品牌角标
       document.getElementById("brandName").textContent = cfg.brandName || "课堂玩点啥";
+      document.getElementById("miniBrand").style.display = cfg.showBrand === false ? "none" : "inline-flex";
+
       const hookEl = document.getElementById("hookPill");
       hookEl.textContent = cfg.hookPill || "";
       hookEl.style.display = cfg.hookPill ? "inline-flex" : "none";
 
-      document.getElementById("headline").innerHTML = cfg.headlineHtml || cfg.headline || "";
+      // 主标题与风格
+      const headEl = document.getElementById("headline");
+      headEl.innerHTML = cfg.headlineHtml || cfg.headline || "";
+      headEl.className = "pain-headline" + (cfg.headlineStyle === "clean" ? "" : " style-impact");
+
+      // 产品直白身份条（一眼看懂是什么）
+      renderIdentityBar(document.getElementById("identityBar"), cfg.productIdentity || "");
+
+      // 副标题（可选）
       const subEl = document.getElementById("subline");
       subEl.textContent = cfg.subline || "";
       subEl.style.display = cfg.subline ? "block" : "none";
 
+      // 渲染中间视觉区
       const stageRoot = document.getElementById("stageRoot");
       stageRoot.innerHTML = "";
 
-      if (shotsLayout === "trio" && shots.length >= 3) {
-        stageRoot.className = "collage-stage";
-        // 上方主赛场 16:9 满宽大图 + 可选角落浮标
-        stageRoot.appendChild(createCollageCard(shots[0], cfg.sticker || ""));
+      if (isPoster) {
+        // poster 模式下主图已满屏铺底，中间区域只承载看点指引气泡与可选浮标，不遮挡核心游戏区
+        stageRoot.className = "poster-middle-stage";
+        appendCallouts(stageRoot, cfg.callouts);
+        if (cfg.sticker) {
+          const st = document.createElement("div");
+          st.className = "float-sticker";
+          st.style.top = "auto";
+          st.style.bottom = "14px";
+          st.style.right = "0px";
+          st.textContent = cfg.sticker;
+          stageRoot.appendChild(st);
+        }
+      } else if (shotsLayout === "spotlight") {
+        // spotlight 模式：拟真教室大屏全景 + 底部 1~2 个高清局部放大特写卡
+        stageRoot.className = "spotlight-stage";
+        const bezel = document.createElement("div");
+        bezel.className = "smartboard-bezel";
+        const screen = document.createElement("div");
+        screen.className = "smartboard-screen";
+        const heroImg = document.createElement("img");
+        heroImg.src = (shots[0] && shots[0].src) || cfg.shotSrc || "";
+        heroImg.alt = "教室大屏实机界面";
+        applyCrop(heroImg, cfg.shotCrop || (shots[0] && shots[0].crop));
+        screen.appendChild(heroImg);
+        appendCallouts(screen, cfg.callouts);
+        if (cfg.sticker) {
+          const st = document.createElement("div");
+          st.className = "float-sticker";
+          st.textContent = cfg.sticker;
+          screen.appendChild(st);
+        }
+        bezel.appendChild(screen);
+        stageRoot.appendChild(bezel);
 
-        // 下方并排 2 张游戏开赛界面，三玩法同框展示
+        const zoomList = zooms.length > 0 ? zooms.slice(0, 2) : shots.slice(1, 3);
+        if (zoomList.length > 0) {
+          const row = document.createElement("div");
+          row.className = "zoom-row" + (zoomList.length === 1 ? " single-zoom" : "");
+          zoomList.forEach((z, idx) => {
+            const card = document.createElement("div");
+            card.className = "zoom-card";
+            if (z.tag || z.desc || z.hint) {
+              const head = document.createElement("div");
+              head.className = "zoom-card-head";
+              if (z.tag) {
+                const tagEl = document.createElement("span");
+                const zColor = z.color ? ` z-${z.color}` : (idx === 1 ? " z-blue" : "");
+                tagEl.className = "zoom-tag" + zColor;
+                tagEl.textContent = z.tag;
+                head.appendChild(tagEl);
+              }
+              if (z.desc || z.hint) {
+                const descEl = document.createElement("span");
+                descEl.className = "zoom-desc";
+                descEl.textContent = z.desc || z.hint;
+                head.appendChild(descEl);
+              }
+              card.appendChild(head);
+            }
+            const imgWrap = document.createElement("div");
+            imgWrap.className = "zoom-img-wrap";
+            const zImg = document.createElement("img");
+            zImg.src = z.src || heroImg.src;
+            zImg.alt = z.tag || "局部功能放大特写";
+            applyCrop(zImg, z.crop);
+            imgWrap.appendChild(zImg);
+            card.appendChild(imgWrap);
+            row.appendChild(card);
+          });
+          stageRoot.appendChild(row);
+        }
+      } else if (shotsLayout === "trio" && shots.length >= 3) {
+        stageRoot.className = "collage-stage";
+        stageRoot.appendChild(createCollageCard(shots[0], cfg.sticker || ""));
         const bottomGrid = document.createElement("div");
         bottomGrid.className = "collage-trio-bottom";
         bottomGrid.appendChild(createCollageCard(shots[1]));
@@ -602,32 +1095,55 @@
         stageRoot.appendChild(createCollageCard(shots[0], cfg.sticker || ""));
         stageRoot.appendChild(createCollageCard(shots[1]));
       } else {
-        // 向下兼容原有单图模式
+        // single 模式：支持 smartboard 拟真教室大屏框或高占比白边框
         stageRoot.className = "single-stage";
-        const frame = document.createElement("div");
-        frame.className = "screen-frame" + (cfg.imageFit === "cover" ? "" : " contain");
-        const img = document.createElement("img");
-        img.src = (shots[0] && shots[0].src) || cfg.shotSrc || "";
-        img.alt = "真实界面截图";
-        frame.appendChild(img);
-
-        if (cfg.sticker) {
-          const st = document.createElement("div");
-          st.className = "float-sticker";
-          st.textContent = cfg.sticker;
-          frame.appendChild(st);
+        if (cfg.frameStyle === "smartboard") {
+          const bezel = document.createElement("div");
+          bezel.className = "smartboard-bezel";
+          const screen = document.createElement("div");
+          screen.className = "smartboard-screen";
+          const img = document.createElement("img");
+          img.src = (shots[0] && shots[0].src) || cfg.shotSrc || "";
+          img.alt = "真实界面截图";
+          applyCrop(img, cfg.shotCrop || (shots[0] && shots[0].crop));
+          screen.appendChild(img);
+          appendCallouts(screen, cfg.callouts);
+          if (cfg.sticker) {
+            const st = document.createElement("div");
+            st.className = "float-sticker";
+            st.textContent = cfg.sticker;
+            screen.appendChild(st);
+          }
+          bezel.appendChild(screen);
+          stageRoot.appendChild(bezel);
+        } else {
+          const frame = document.createElement("div");
+          frame.className = "screen-frame" + (cfg.imageFit === "cover" ? "" : " contain");
+          const img = document.createElement("img");
+          img.src = (shots[0] && shots[0].src) || cfg.shotSrc || "";
+          img.alt = "真实界面截图";
+          applyCrop(img, cfg.shotCrop || (shots[0] && shots[0].crop));
+          frame.appendChild(img);
+          appendCallouts(frame, cfg.callouts);
+          if (cfg.sticker) {
+            const st = document.createElement("div");
+            st.className = "float-sticker";
+            st.textContent = cfg.sticker;
+            frame.appendChild(st);
+          }
+          stageRoot.appendChild(frame);
         }
-        stageRoot.appendChild(frame);
       }
 
+      // 底部极简价值条（传空数组则彻底隐藏，把面积留给主图）
       const tagsRow = document.getElementById("tagsRow");
       tagsRow.innerHTML = "";
-      const tagList = (cfg.tags || []).slice(0, 3);
+      const tagList = Array.isArray(cfg.tags) ? cfg.tags.slice(0, 3) : [];
       tagsRow.style.gridTemplateColumns = `repeat(${Math.max(1, tagList.length)}, minmax(0, 1fr))`;
       tagList.forEach((t) => {
         const chip = document.createElement("span");
         chip.className = "tag-chip";
-        chip.textContent = `✓ ${t}`;
+        chip.textContent = t;
         tagsRow.appendChild(chip);
       });
       tagsRow.style.display = tagList.length > 0 ? "grid" : "none";

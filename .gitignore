@@ -1,0 +1,20 @@
+# 付费交付包与离线成品（防源码/付费数字商品外泄，仅本地留存或放网盘）
+**/builds/
+**/delivery/
+**/*_Offline.html
+**/*.zip
+**/*.7z
+**/*.rar
+
+# 大体积原始/精剪视频（避免触发 GitHub 100MB 限制与仓库膨胀，仅本地留存）
+*.mp4
+*.mov
+*.mkv
+*.avi
+
+# 临时文件与系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
