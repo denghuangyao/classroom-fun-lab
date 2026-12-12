@@ -993,10 +993,19 @@
       hookEl.textContent = cfg.hookPill || "";
       hookEl.style.display = cfg.hookPill ? "inline-flex" : "none";
 
-      // 主标题与风格
+      // 主标题与风格（classroom 模式下若不传标题则彻底隐藏，呈现纯原生实景感）
       const headEl = document.getElementById("headline");
-      headEl.innerHTML = cfg.headlineHtml || cfg.headline || "";
+      const headContent = cfg.headlineHtml !== undefined ? cfg.headlineHtml : (cfg.headline || "");
+      headEl.innerHTML = headContent;
+      headEl.style.display = headContent ? "block" : "none";
       headEl.className = "pain-headline" + (cfg.headlineStyle === "clean" ? "" : " style-impact");
+
+      // 顶部 meta-row 在无 pill 且隐藏角标时整体隐藏
+      const metaRow = document.querySelector(".meta-row");
+      if (metaRow) {
+        metaRow.style.display = (!cfg.hookPill && cfg.showBrand === false) ? "none" : "flex";
+        metaRow.style.justifyContent = !cfg.hookPill ? "flex-end" : "space-between";
+      }
 
       // 产品直白身份条（一眼看懂是什么）
       renderIdentityBar(document.getElementById("identityBar"), cfg.productIdentity || "");

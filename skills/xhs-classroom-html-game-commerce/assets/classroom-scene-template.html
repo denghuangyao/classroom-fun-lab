@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>课堂玩点啥｜独立模拟教室实景封面母版（真·手机翻拍液晶光学融合引擎）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1242px;
+    height: 1660px;
+    overflow: hidden;
+    font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #14161a;
+  }
+
+  .canvas {
+    position: relative;
+    width: 1242px;
+    height: 1660px;
+    overflow: hidden;
+  }
+
+  /* 底层：去样机感、接地气的中国普通公立小学手机直出实拍底图 */
+  .scene-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 1;
+  }
+
+  /* 透视屏幕容器：通过 matrix3d 精确映射到自然斜拍一体机内框四角，带微弱发光溢出照亮黑边框 */
+  .screen-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1000px;
+    height: 562px;
+    transform-origin: 0 0;
+    z-index: 2;
+    overflow: hidden;
+    background: #11151c;
+    box-shadow: 0 0 10px rgba(255, 250, 240, 0.22);
+  }
+
+  /* 100% 原始 HTML 高清真截图 + 真实手机翻拍液晶屏光学参数（微亮通电感 + 室内色温降饱和 + 0.4px 镜头光学微柔化消锐度断层） */
+  .screen-shot {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: fill;
+    background: #11151c;
+    filter: brightness(1.04) contrast(0.95) saturate(0.91) blur(0.4px);
+    transform: scale(1.004);
+  }
+  .screen-shot.fit-contain {
+    object-fit: contain;
+  }
+  .screen-shot.fit-cover {
+    object-fit: cover;
+  }
+
+  /* 物理融合层 1：模拟教室防眩光液晶屏在日光灯下的极淡白雾感 + 顶部两条斜向 LED 日光灯管玻璃倒影 */
+  .screen-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    background:
+      linear-gradient(156deg, rgba(235, 242, 250, 0.09) 0%, rgba(235, 242, 250, 0.03) 26%, rgba(255, 255, 255, 0) 48%),
+      radial-gradient(ellipse 36% 10% at 24% 12%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 58%, transparent 100%),
+      radial-gradient(ellipse 32% 9% at 78% 15%, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 55%, transparent 100%),
+      linear-gradient(180deg, rgba(220, 232, 246, 0.045) 0%, rgba(220, 232, 246, 0.02) 100%);
+  }
+
+  /* 讲台微仰拍预设专属反光角度 */
+  .preset-podium .screen-glare {
+    background:
+      linear-gradient(118deg, rgba(240, 244, 248, 0.10) 0%, rgba(240, 244, 248, 0.035) 30%, rgba(255, 255, 255, 0) 56%),
+      radial-gradient(ellipse 40% 11% at 68% 14%, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 58%, transparent 100%),
+      linear-gradient(180deg, rgba(225, 233, 242, 0.04) 0%, rgba(225, 233, 242, 0.015) 100%);
+  }
+
+  /* 物理融合层 2：极其细微的手机 CMOS 感光颗粒噪点 + 屏幕内框硬件微暗边，让屏幕和黑板/墙面彻底融成同一张手机直出照片 */
+  .screen-sensor-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.36);
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    mix-blend-mode: overlay;
+  }
+
+  /* 可选：屏幕右上角漫画动作花字（仅在需要强信息流吸睛时开启） */
+  .action-badge {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    z-index: 6;
+    padding: 8px 22px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff37a 0%, #ffc71f 100%);
+    color: #241907;
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    border: 4px solid #241907;
+    box-shadow: 4px 5px 0 #241907, 0 8px 18px rgba(0, 0, 0, 0.28);
+    transform: rotate(-3deg);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  /* 可选屏幕内看点指引气泡（最多 2 个） */
+  .callout-badge {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff3b30 0%, #ff6b2b 100%);
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 900;
+    white-space: nowrap;
+    border: 3px solid #ffffff;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.30);
+  }
+  .callout-badge.c-yellow {
+    background: linear-gradient(180deg, #ffe76e 0%, #ffbe26 100%);
+    color: #3f1d00;
+  }
+  .callout-badge.c-blue {
+    background: linear-gradient(135deg, #1971c2 0%, #228be6 100%);
+    color: #ffffff;
+  }
+  .callout-badge.c-green {
+    background: linear-gradient(135deg, #1b9e4b 0%, #2eb85c 100%);
+    color: #ffffff;
+  }
+
+  /* 顶部安全区（默认彻底隐藏，呈现 100% 野生手机直出实拍感；按需开启极低调轻水印或单行轻标题） */
+  .top-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 7;
+    padding: 22px 34px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .hook-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 18px;
+    border-radius: 999px;
+    background: rgba(24, 38, 52, 0.84);
+    color: #fff6d6;
+    font-size: 23px;
+    font-weight: 900;
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    white-space: nowrap;
+  }
+
+  /* 极低调轻水印角标（摒弃违和的白色电商胶囊，仅开启 showBrand:true 时淡淡落于角落） */
+  .subtle-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.42);
+    backdrop-filter: blur(4px);
+    color: rgba(34, 42, 50, 0.78);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .subtle-brand img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    opacity: 0.88;
+  }
+
+  .scene-headline {
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    -webkit-text-stroke: 3px #192b3d;
+    paint-order: stroke fill;
+    text-shadow: 0 5px 0 #192b3d, 0 10px 20px rgba(25, 43, 61, 0.24);
+  }
+  .scene-headline.clean {
+    color: #1f3347;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.82);
+  }
+  .scene-headline .accent {
+    color: #ffea52;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <img class="scene-bg" id="sceneBg" src="./bg-classroom-students-3x4.jpg" alt="中国普通小学教室实拍场景" />
+
+    <div class="screen-stage" id="screenStage">
+      <img class="screen-shot" id="screenShot" src="" alt="真实游戏运行画面" />
+      <div class="screen-glare"></div>
+      <div class="screen-sensor-grain"></div>
+    </div>
+
+    <div class="top-overlay" id="topOverlay">
+      <div class="meta-row" id="metaRow" style="display:none;">
+        <div class="hook-pill" id="hookPill" style="display:none;"></div>
+        <div class="subtle-brand" id="miniBrand" style="display:none;">
+          <img src="./avatar-ketangwandiansha-transparent.png" alt="课堂玩点啥" />
+          <span id="brandName">课堂玩点啥</span>
+        </div>
+      </div>
+      <h1 class="scene-headline" id="headline" style="display:none;"></h1>
+    </div>
+  </div>
+
+  <script>
+    const CANVAS_W = 1242;
+    const CANVAS_H = 1660;
+    const STAGE_W = 1000;
+    const STAGE_H = 562;
+
+    /**
+     * 内置野生真实手机直出教室预设（四角透视坐标经黑框边界拟合实测，并微扩压实黑边消除残留像素）
+     * - students：上课中·普通公立小学旧课桌 + 自然凌乱小学生背影 + 教室圆挂钟与日光灯管
+     * - podium：课前/无人物·真实老旧黑板粉笔灰 + 钢木讲台试卷话筒中控 + 墙面插座微斜手持随手拍
+     */
+    const SCENE_PRESETS = {
+      students: {
+        bgImage: "./bg-classroom-students-3x4.jpg",
+        quadPct: [
+          [5.48, 9.80],
+          [94.52, 14.18],
+          [94.96, 52.66],
+          [5.32, 52.96]
+        ]
+      },
+      podium: {
+        bgImage: "./bg-classroom-podium-3x4.jpg",
+        quadPct: [
+          [4.75, 16.46],
+          [96.82, 10.52],
+          [95.10, 58.45],
+          [5.30, 53.24]
+        ]
+      }
+    };
+
+    const DEFAULT_CONFIG = {
+      preset: "students",     // "students" | "podium"
+      bgImage: "",            // 可选覆盖自定义教室实拍底图
+      screenQuad: null,       // 可选覆盖四角百分比坐标 [[x,y], [x,y], [x,y], [x,y]]
+      shotSrc: "",            // 必填：100% 原始 HTML 高清真截图路径
+      screenFit: "fill",      // 默认 "fill" 贴满 16:9 实拍屏幕框零黑边；可选 "contain" | "cover"
+      shotCrop: null,         // 可选局部放大 { scale, x, y }
+      showBrand: false,       // 默认 false：彻底去掉电商白胶囊，保持 100% 野生随手拍感
+      brandName: "课堂玩点啥",
+      hookPill: "",
+      headlineHtml: "",
+      headlineStyle: "impact",
+      actionBadge: "",
+      callouts: []
+    };
+
+    /** 高斯-约当消元求解 2D 单应透视矩阵，返回 CSS matrix3d 字符串 */
+    function computeMatrix3d(w, h, dst) {
+      const src = [[0, 0], [w, 0], [w, h], [0, h]];
+      const A = [];
+      const B = [];
+      for (let i = 0; i < 4; i++) {
+        const [x, y] = src[i];
+        const [u, v] = dst[i];
+        A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]);
+        B.push(u);
+        A.push([0, 0, 0, x, y, 1, -v * x, -v * y]);
+        B.push(v);
+      }
+
+      const n = 8;
+      for (let col = 0; col < n; col++) {
+        let pivot = col;
+        for (let row = col + 1; row < n; row++) {
+          if (Math.abs(A[row][col]) > Math.abs(A[pivot][col])) pivot = row;
+        }
+        [A[col], A[pivot]] = [A[pivot], A[col]];
+        [B[col], B[pivot]] = [B[pivot], B[col]];
+
+        const div = A[col][col];
+        for (let j = col; j < n; j++) A[col][j] /= div;
+        B[col] /= div;
+
+        for (let row = 0; row < n; row++) {
+          if (row === col) continue;
+          const factor = A[row][col];
+          for (let j = col; j < n; j++) A[row][j] -= factor * A[col][j];
+          B[row] -= factor * B[col];
+        }
+      }
+
+      const [h11, h12, h13, h21, h22, h23, h31, h32] = B;
+      const m = [
+        h11, h21, 0, h31,
+        h12, h22, 0, h32,
+        0,   0,   1, 0,
+        h13, h23, 0, 1
+      ];
+      return `matrix3d(${m.map((v) => Number(v.toFixed(8))).join(",")})`;
+    }
+
+    function applyCrop(img, crop) {
+      img.style.transform = "scale(1.004)";
+      img.style.objectPosition = "center";
+      if (!crop || !(Number(crop.scale) > 1)) return;
+      const x = Number(crop.x ?? 50);
+      const y = Number(crop.y ?? 50);
+      img.style.objectFit = "cover";
+      img.style.objectPosition = `${x}% ${y}%`;
+      img.style.transformOrigin = `${x}% ${y}%`;
+      img.style.transform = `scale(${Number(crop.scale)})`;
+    }
+
+    window.applyTemplateConfig = function applyTemplateConfig(userCfg = {}) {
+      const cfg = { ...DEFAULT_CONFIG, ...userCfg };
+      const presetKey = SCENE_PRESETS[cfg.preset] ? cfg.preset : "students";
+      const preset = SCENE_PRESETS[presetKey];
+
+      const canvas = document.getElementById("canvas");
+      canvas.className = `canvas preset-${presetKey}`;
+
+      document.getElementById("sceneBg").src = cfg.bgImage || preset.bgImage;
+
+      const quadPct = Array.isArray(cfg.screenQuad) && cfg.screenQuad.length === 4
+        ? cfg.screenQuad
+        : preset.quadPct;
+      const dstPx = quadPct.map(([xp, yp]) => [xp / 100 * CANVAS_W, yp / 100 * CANVAS_H]);
+
+      const stage = document.getElementById("screenStage");
+      stage.style.width = `${STAGE_W}px`;
+      stage.style.height = `${STAGE_H}px`;
+      stage.style.transform = computeMatrix3d(STAGE_W, STAGE_H, dstPx);
+      stage.querySelectorAll(".action-badge, .callout-badge").forEach((el) => el.remove());
+
+      const shot = document.getElementById("screenShot");
+      const fitMode = cfg.screenFit === "contain" || cfg.screenFit === "cover" ? cfg.screenFit : "fill";
+      shot.className = `screen-shot${fitMode === "fill" ? "" : ` fit-${fitMode}`}`;
+      shot.src = cfg.shotSrc || (Array.isArray(cfg.shots) && cfg.shots[0] && cfg.shots[0].src) || "";
+      applyCrop(shot, cfg.shotCrop);
+
+      if (cfg.actionBadge) {
+        const badge = document.createElement("div");
+        badge.className = "action-badge";
+        badge.textContent = cfg.actionBadge;
+        stage.appendChild(badge);
+      }
+
+      if (Array.isArray(cfg.callouts)) {
+        cfg.callouts.slice(0, 2).forEach((c) => {
+          if (!c || !c.text) return;
+          const el = document.createElement("div");
+          el.className = "callout-badge" + (c.color && c.color !== "red" ? ` c-${c.color}` : "");
+          el.textContent = c.text;
+          el.style.left = `${Number(c.x ?? 50)}%`;
+          el.style.top = `${Number(c.y ?? 50)}%`;
+          stage.appendChild(el);
+        });
+      }
+
+      document.getElementById("brandName").textContent = cfg.brandName || "课堂玩点啥";
+      const showBrand = cfg.showBrand === true;
+      document.getElementById("miniBrand").style.display = showBrand ? "inline-flex" : "none";
+
+      const hookEl = document.getElementById("hookPill");
+      hookEl.textContent = cfg.hookPill || "";
+      hookEl.style.display = cfg.hookPill ? "inline-flex" : "none";
+
+      const metaRow = document.getElementById("metaRow");
+      metaRow.style.display = (!cfg.hookPill && !showBrand) ? "none" : "flex";
+      metaRow.style.justifyContent = !cfg.hookPill ? "flex-end" : "space-between";
+
+      const headEl = document.getElementById("headline");
+      const headContent = cfg.headlineHtml || cfg.headline || "";
+      headEl.innerHTML = headContent;
+      headEl.style.display = headContent ? "block" : "none";
+      headEl.className = "scene-headline" + (cfg.headlineStyle === "clean" ? " clean" : "");
+    };
+
+    window.applyTemplateConfig(DEFAULT_CONFIG);
+  </script>
+</body>
+</html>

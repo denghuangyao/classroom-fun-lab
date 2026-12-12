@@ -4,10 +4,10 @@
  *
  * 核心职责：
  * 1. 审计离线单文件 HTML：测量真实体积（精确到 KB / MB），扫描是否残留远程脚本/样式/图片/字体外链；
- * 2. 按极简规范生成对外分享网盘目录：[分类]-[商品简称]（离线版）/（目录名不带版本号，升新版直接替换文件不换链接）
- *    ├── 00-【必看】使用说明书与常见问题FAQ.pdf（套用品牌模板由本地浏览器导出 A4 PDF）
+ * 2. 按极简规范生成对外分享网盘目录：[分类]-[商品简称]（离线版）/（全目录及对外文件均不带版本号，升新版直接同名覆盖上传不换链接）
+ *    ├── 00-【必看】使用说明书与常见问题.pdf（套用品牌模板由本地浏览器导出 A4 PDF）
  *    ├── 00-【必看】打开前先看这里.txt（纯文本速览，防老电脑无 PDF 阅读器）
- *    ├── 01-【下载后浏览器打开】[商品简称]_v[版本号].html（直接平铺，带防呆提示与版本号）
+ *    ├── 01-【下载后浏览器打开】[商品简称].html（直接平铺，自带防呆提示、不带版本号便于直接覆盖更新）
  *    └── （可选）02-快速上手演示.mp4（直接平铺此层）
  * 3. 输出可直接回填 product-brief.md 与自动发货文案的核验摘要。
  */
@@ -51,11 +51,11 @@ function printHelp() {
   node scripts/build-delivery-pack.mjs \\
     --html <离线主程序HTML路径> \\
     --name <商品简称，如：小学数学运动会> \\
-    --version <版本号，如：1.0> \\
     --out <输出根目录，如：./release/delivery> \\
     [--category <分类前缀，如：数学 / 语文 / 英语 / 工具>] \\
+    [--version <可选内部记录版本号，默认不拼入对外HTML文件名>] \\
     [--manual <说明书Markdown路径（支持标准插图与 \`\`\`figure 步骤标注）>] \\
-    [--deliver-filename <手动覆盖交付HTML文件名，默认 01-【下载后浏览器打开】[商品名]_v[版本号].html>] \\
+    [--deliver-filename <手动覆盖交付HTML文件名，默认 01-【下载后浏览器打开】[商品名].html>] \\
     [--browsers "Edge / Chrome（谷歌）等电脑浏览器"] \\
     [--screen-tip "适合在教室多媒体一体机（如希沃白板等 Windows 教学大屏）、讲台电脑外接投影或个人电脑上横屏全屏使用，画面更清晰宽敞。"] \\
     [--video <可选演示视频路径>] \\
@@ -182,6 +182,15 @@ function resolveImageSrc(rawSrc, baseDir) {
   }
   if (/^(data:|file:\/\/|https?:\/\/)/i.test(cleaned)) {
     return cleaned;
+  }
+  // 支持 @assets/<文件名> 直接引用技能内置通用素材（如 @assets/guide-open-html-windows.png）
+  if (cleaned.startsWith("@assets/")) {
+    const assetRel = cleaned.slice("@assets/".length);
+    const assetAbs = path.resolve(SKILL_ROOT, "assets", assetRel);
+    if (!fs.existsSync(assetAbs)) {
+      throw new Error(`说明书引用的内置素材不存在: ${assetAbs}（原始写法: ${cleaned}）`);
+    }
+    return pathToFileURL(assetAbs).href;
   }
   const absPath = path.isAbsolute(cleaned) ? cleaned : path.resolve(baseDir, cleaned);
   if (!fs.existsSync(absPath)) {
@@ -445,7 +454,7 @@ function markdownToSimpleHtml(md, options = {}) {
  * 构建默认使用说明书 Markdown（当用户未额外提供自定义说明书文件时使用；不写死版本号，便于后续直接替换新版 HTML）
  */
 function buildDefaultManualMarkdown({ name, browsers, screenTip }) {
-  return `# 《${name}》离线使用说明书与常见问题（FAQ）
+  return `# 《${name}》离线使用说明书与常见问题
 
 感谢购买！本工具为单文件离线网页小工具，无需安装任何软件，下载到教室一体机或电脑本地后，用浏览器即可断网打开使用。
 
@@ -454,11 +463,19 @@ function buildDefaultManualMarkdown({ name, browsers, screenTip }) {
 2. **用浏览器打开**：找到本地保存的 \`.html\` 文件，鼠标右键 →【打开方式】→ 选择 **${browsers}**。
 3. **全屏上课**：打开后点击界面全屏按钮，或按键盘 \`F11\`（部分笔记本为 \`Fn + F11\`）进入全屏，教室大屏观看更清晰。
 
+\`\`\`figure
+{
+  "src": "@assets/guide-open-html-windows.png",
+  "caption": "图：Windows 电脑右键选择浏览器打开 .html 文件示意图",
+  "width": "76%"
+}
+\`\`\`
+
 ## 二、适用设备与运行提示
 - ${screenTip}
 - 拷进 U 盘带到教室电脑即可打开，教室没有网络也能正常使用。
 
-## 三、常见问题排查（FAQ）
+## 三、常见问题排查
 - **Q1：为什么在网盘里点开页面空白、错位或按钮没反应？**
   A：网盘的在线预览窗口会限制网页交互功能。请先将文件完整下载到电脑本地，再在桌面或文件夹里用电脑浏览器打开。
 - **Q2：双击文件后变成了记事本 / Word / WPS 打开怎么办？**
@@ -493,7 +510,7 @@ function buildQuickStartTxt({ name, browsers, screenTip }) {
     "- 如双击误用记事本/WPS 打开，请右键“打开方式”改为浏览器并勾选“始终使用此应用”。",
     "- 如没有声音，请检查页面音量开关、电脑音箱音量，并先点击页面内任意按钮激活音频。",
     "",
-    "更详细的图文说明与常见问题，请查看同目录《00-【必看】使用说明书与常见问题FAQ.pdf》。",
+    "更详细的图文说明与常见问题，请查看同目录《00-【必看】使用说明书与常见问题.pdf》。",
     "使用过程中遇到任何问题，欢迎随时小红书私信「课堂玩点啥」协助处理！",
     "",
   ].join("\r\n");
@@ -644,8 +661,8 @@ async function main() {
     return;
   }
 
-  if (!args.name || !args.version || !args.out) {
-    throw new Error("打包模式必须提供 --name、--version 和 --out 参数（仅审计可加 --audit-only，仅导出 PDF 可用 --pdf-out）。");
+  if (!args.name || !args.out) {
+    throw new Error("打包模式必须提供 --name 和 --out 参数（仅审计可加 --audit-only，仅导出 PDF 可用 --pdf-out）。");
   }
 
   /** 清理文件名中的空格及 URL/系统危险特殊字符，避免本地 file:// 打开异常 */
@@ -656,10 +673,10 @@ async function main() {
 
   const productName = sanitizeName(args.name);
   const category = args.category ? sanitizeName(args.category) : "";
-  const version = sanitizeName(String(args.version).replace(/^v/i, ""));
+  // 对外交付 HTML 默认不带版本号（便于网盘直接同名覆盖更新；版本号留于本地 builds/ 与 product-brief.md 内部管理）
   const deliverFileName = args["deliver-filename"]
     ? sanitizeName(args["deliver-filename"])
-    : `01-【下载后浏览器打开】${productName}_v${version}.html`;
+    : `01-【下载后浏览器打开】${productName}.html`;
   const browsers = String(args.browsers || "Edge / Chrome（谷歌）等电脑浏览器");
   const screenTip = String(
     args["screen-tip"] || "适合在教室多媒体一体机（如希沃白板等 Windows 教学大屏）、讲台电脑外接投影或个人电脑上横屏全屏使用，画面更清晰宽敞。"
@@ -695,7 +712,7 @@ async function main() {
     : buildDefaultManualMarkdown({ name: productName, browsers, screenTip });
   const manualBaseDir = manualPath ? path.dirname(manualPath) : process.cwd();
 
-  const pdfFileName = "00-【必看】使用说明书与常见问题FAQ.pdf";
+  const pdfFileName = "00-【必看】使用说明书与常见问题.pdf";
   const destPdfPath = path.join(packDir, pdfFileName);
   const previewPngPath = args["preview-png"] ? path.resolve(String(args["preview-png"])) : undefined;
 

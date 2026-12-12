@@ -7,13 +7,22 @@
 
 ## 零、前置动作：唯一事实来源与 5 条上架硬拦截清单
 
-1. **先建唯一事实档案**：开始评测或对外输出前，先基于当前实际交付的 HTML 与测试记录建立该商品的 `product-brief.md`（标准空白模板见 [product-brief-template.md](./product-brief-template.md)）。缺实测的功能或兼容性先留在内部核对清单，不得对外写死。
+1. **先建唯一事实档案**：开始评测或对外输出前，先基于当前实际交付的 HTML 与测试记录建立该商品的 `product-brief.md`（标准空白模板见 [product-brief-template.md](./product-brief-template.md)）。若交付 HTML 尚未在开发阶段做过离线外链与体积校验，可按需先运行 `node scripts/build-delivery-pack.mjs --html <离线HTML> --audit-only`（如开发阶段已校验可直接跳过，后续打包网盘交付包时脚本会自动兜底复核）；并在档案中写入研发代码仓路径与离线 HTML 版本包路径（运营总仓统一归档在 `products/<slug>/builds/`，已 `.gitignore`）。缺实测的功能或兼容性先留在内部核对清单，不得对外写死。
 2. **首发上架硬拦截清单（真正决定“能不能发”，任一项未过不得上架）**：
    - [ ] **无出题或核心逻辑错误**：题库/算式/字词/规则校验无误，无除零、浮点精度错误、错别字或无解卡死；
    - [ ] **实际交付文件可正常运行**：交付的 HTML 在 `product-brief.md` 声明的已实测环境中可正常打开与交互；
    - [ ] **宣传与实际交付一致**：人数、年级、玩法、导出与兼容性均与当前交付版本一致，无虚构 UI；
    - [ ] **素材商用授权清零**：角色、插画、音效、字体与开源依赖均已核验商用合规，无授权不明素材；
    - [ ] **发货链路已核对跑通**：已核对当前小红书店铺类目的交付条件，并由买家视角跑通“收链接 → 下载 → 本地打开”。
+
+### 双仓版本升级与增量同步 SOP（代码仓改版后执行）
+
+1. **归档新版 HTML 并更新档案**：在运营总仓读取 `products/<slug>/product-brief.md` 中的代码仓路径与 `products/<slug>/builds/` 最新版本 HTML（若新版仍在代码仓产出目录，先归档复制进 `products/<slug>/builds/<产品>_v[版本号].html`）；若开发阶段尚未校验外链与体积，可按需运行 `node scripts/build-delivery-pack.mjs --html <新版HTML> --audit-only`（已校验可跳过，留待重建 `delivery/` 时自动兜底复核），对照代码改动更新 `product-brief.md` 与第 6 节版本变更记录。
+2. **按影响面增量同步（不盲目全量重做）**：
+   - 界面或玩法变动：重抓受影响的 `shots/`，重出对应 `product-images/` 与 `manual.md`；
+   - 功能或边界变动：同步更新 `product-listing.md` 与客服/FAQ 口径；
+   - 交付包重建：基于 `builds/` 新版 HTML 重打 `delivery/` 交付包（历史已发笔记不动；网盘原文件夹删旧 HTML 传新 HTML 即可，自动发货文案免改）。
+3. **运营反馈回传研发**：将教师高频 Bug、兼容性与需求反馈汇总至 `account/reviews/`，并输出带优先级的研发修改清单供代码仓迭代。
 
 ---
 
