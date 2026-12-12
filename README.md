@@ -42,3 +42,15 @@ classroom-fun-lab/
 1. **先读总台账再写笔记**：每次创作新笔记或排期前先读 [account/publish-log.md](./account/publish-log.md)，严控**每周 ≤ 5 篇**、每 10 篇 **3～4 篇挂链产品 / 3～4 篇不挂链纯展示干货 / 2～3 篇不挂链老师痛点共鸣**，且每篇开头钩子与结尾收口不得重复。
 2. **发布后随手改状态**：发完笔记后，将 `account/publish-log.md` 中对应行状态更新为 `已发布`，并严格执行发布后黄金 60 分钟互动 SOP。
 3. **付费交付物不入 Git**：`**/builds/`、`**/delivery/` 与 `*.mp4` 已在 `.gitignore` 中排除，避免大文件膨胀及付费成品外泄（同时建议本 GitHub 仓库保持 Private 私有）。
+
+## 同步本地 Skill 到本仓库
+
+在 PowerShell 中执行以下命令，将本地全局 Skill 镜像同步到本仓库的 `skills/` 目录：
+
+```powershell
+robocopy "C:\Users\huangyao.Deng\.gemini\config\skills\xhs-classroom-html-game-commerce" `
+         "D:\Coding\study\classroom-fun-lab\skills\xhs-classroom-html-game-commerce" `
+         /MIR /R:1 /W:1
+```
+
+> 说明：`/MIR` 为镜像同步（同步新增与修改，并删除目标目录中多余的文件），`/R:1 /W:1` 表示失败重试 1 次、间隔 1 秒。
