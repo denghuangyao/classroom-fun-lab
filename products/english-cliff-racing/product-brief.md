@@ -211,4 +211,5 @@
 
 | 版本号 | 更新日期 | 核心变更摘要 | 同步核对项（完成后勾选） |
 | :--- | :--- | :--- | :--- |
-| `v1.0` | `2026-12-12` | 基于代码仓 `D:\Coding\study\english-classroom-games`（`cliff-racing/`，提交 `cee883e`）与离线产物 `release/单词竞速.html`（实测 `3.31 MB` / `3,475,364` 字节；构建交付包时通过零外链复核）建立产品唯一事实档案；同步完成 56 项逻辑与归档单元测试复核、`builds/EnglishCliffRacing_Offline.html` 归档、13 张 `1920×1080` 真实截图抓取、7 张 `1242×1660` 商品成品图渲染、`product-listing.md` 四件套、`manual.md` 图文说明书（含通用 Windows 右键打开示意图）及 `delivery/英语-英语3D单词竞速（离线版）/` 对外去版本号网盘交付包构建 | `[x] 网盘交付包  [x] 商品详情页  [x] 配图/封面  [x] 随包 FAQ  [ ] 客服话术` |
+| `v1.0` | `2026-12-12` | 基于代码仓 `D:\Coding\study\english-classroom-games`（`cliff-racing/`，提交 `cee883e`）与离线产物 `release/单词竞速.html`（实测 `3.31 MB` / `3,475,364` 字节；构建交付包时通过零外链复核）建立产品唯一事实档案；同步完成 56 项逻辑与归档单元测试复核、`builds/EnglishCliffRacing_Offline.html` 归档、13 张 `1920×1080` 真实截图抓取、7 张 `1242×1660` 商品成品图渲染、`product-listing.md` 四件套、`manual.md` 图文说明书（含通用 Windows 右键打开示意图）及 `delivery/英语-英语3D单词竞速（离线版）/` 对外去版本号网盘交付包构建 | `[x] 网盘交付包  [x] 商品详情页  [x] 配图/封面  [x] 随包 FAQ  [x] 客服话术` |
+| `v1.0`（高频咨询前置拦截） | `2026-12-25` | 汇总 12-13～12-23 真实教师咨询，新增第 8 张商品图 `08-购前常问与两款对比.png`（共 8 张，清晰区分 3D 赛车款与卡通综合款并速答 1～4 队、单文件打包、新版词表范围与希沃/老电脑边界），同步更新 `product-listing.md` 及全账号客服快捷回复库 `account/reviews/2026-12-teacher-feedback-and-faq.md` | `[x] 新增商品图 08（共 8 张）  [x] 更新 product-listing.md  [x] 客服快捷回复库` |
