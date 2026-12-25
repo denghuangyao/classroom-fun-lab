@@ -107,6 +107,8 @@
   > 请使用 `xhs-classroom-html-game-commerce` 技能，按教室实景规范新增一套「`[如：教室侧后排 / 黑板右侧视角]`」的去样机感教室实拍底图，拟合屏幕四角坐标并加进 `classroom-scene-template.html` 预设。
 
 ### 3. 只要局部一小项（快速微调）
+- **只要亮点提炼 / 买单力与学段画风诊断**：
+  > 请使用 `xhs-classroom-html-game-commerce` 技能，读取 `products/[商品slug]/product-brief.md`，对照目标学段学生偏好、课堂活跃度杠杆与教师买单 6 大触发器，帮我做一次「亮点三层漏斗提炼 + 买单力快检」，拆出适合打前台封面的 L1/L2 吸睛钩子、适合放商详的 L3 成交卖点，以及值得回传研发的活跃度优化建议。
 - **只要标题**：
   > 请使用 `xhs-classroom-html-game-commerce` 技能，基于 `products/[商品slug]/product-brief.md`，围绕「`[如：一年级 20 以内口算 / 课堂随机点名]`」只给我 5 个严格 ≤20 字、不夸大、风格不同的小红书标题，标出最推荐的 1 个。
 - **只要封面大字**：
@@ -174,14 +176,15 @@ node C:\Users\huangyao.Deng\.gemini\config\skills\xhs-classroom-html-game-commer
 
 - `SKILL.md`：主入口与调度规则（AI 自动读取）
 - `README.md`：本文件（操作步骤 + 可直接复制的提示词手册）
-- `references/`（7 份核心规范）：
-  - `product-brief-template.md`：商品唯一事实档案模板（`product-brief.md`）
+- `references/`（8 份核心规范）：
+  - `product-brief-template.md`：商品唯一事实档案模板（`product-brief.md`，含前台钩子/后台成交卖点分层）
   - `01-user-review-and-production.md`：5 条上架硬拦截清单 + 用户视角 6 问体检 + 制作规范
   - `02-packaging-and-promotion.md`：商品包装 + 3-4-3 挂链控比推流笔记 + 黄金 60 分钟互动 SOP + 配图双交付标准
   - `03-delivery-aftersales-compliance.md`：网盘自动发货验收 + 客服与评论场景化回复 8 原则 + 合规售后与 FAQ
   - `04-pricing-competitor-review.md`：L1～L4 分层定价 + 小红书竞品去噪与对标估价 4 步法 + 事实/推测分离复盘 + 教师反馈汇总
-  - `05-brand-guidelines.md`：「课堂玩点啥」品牌视觉与五类封面分级规范（常规海报封面与模拟教室实景封面独立分离）
+  - `05-brand-guidelines.md`：「课堂玩点啥」品牌视觉、分学段画风微调、高光热态帧抓拍标尺与五类封面分级规范
   - `06-product-creation-template.md`：小红书创建商品四件套标准模板（≤20 字商品名、商品描述、0～9 张图、自动发货）
+  - `07-audience-insights-and-value-mining.md`：中小学分学段学生偏好图谱、课堂活跃度 4 大杠杆、教师买单 6 大触发器与产品亮点三层提炼法
 - `assets/`（品牌定稿素材与 6 套可注入渲染母版）：
   - `avatar-ketangwandiansha.jpg` / `avatar-ketangwandiansha-transparent.png` / `bg-cover-compact-3x4.jpg`（默认首图底图） / `bg-detail-campus-3x4.jpg`（默认副图同源晴空底图） / `bg-school-blackboard-3x4.jpg`（备用） / `bg-classroom-students-3x4.jpg`（教室实景·2名学生背影近景底图） / `bg-classroom-podium-3x4.jpg`（教室实景·无人物讲台近景底图） / `guide-open-html-windows.png`（Windows 右键打开 HTML 通用示意图）
   - `product-cover-template.html`（商品主封面卖点总览母版）

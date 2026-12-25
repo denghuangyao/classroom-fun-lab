@@ -124,6 +124,13 @@
     border-radius: 4px;
     font-size: 12.5px;
   }
+  /* 文档内部章节跳转锚点链接样式（电子版 PDF 支持直接点击跳转） */
+  .manual-body a.doc-anchor-link {
+    color: #1565c0;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
   .manual-body blockquote {
     background: #f8fbfe;
     border-left: 3.5px solid #7ab8e8;
@@ -293,7 +300,7 @@
     </div>
     <div class="meta-box">
       <div>商品：<strong id="metaProduct">课堂互动工具</strong></div>
-      <div>主文件：<strong>01-【下载后浏览器打开】开头的 .html 文件</strong></div>
+      <div>主文件：<strong id="metaMainFile">01-【下载后浏览器打开】开头的 .html 文件</strong></div>
     </div>
   </header>
 
@@ -311,10 +318,14 @@
   <script>
     /**
      * 由打包脚本调用，注入商品信息与说明书 HTML 正文（不写死版本号与文件体积，升版替换 HTML 时说明书无需重做）
-     * @param {{productName:string, bodyHtml:string}} data
+     * @param {{productName:string, bodyHtml:string, mainFileLabel?:string}} data
      */
     window.renderManual = function renderManual(data) {
       document.getElementById("metaProduct").textContent = data.productName || "课堂互动工具";
+      // 若指定了主文件展示名（如历史已上线商品的特定文件名），则替换默认页眉提示
+      if (data.mainFileLabel) {
+        document.getElementById("metaMainFile").textContent = data.mainFileLabel;
+      }
       document.getElementById("manualBody").innerHTML = data.bodyHtml || "";
     };
   </script>

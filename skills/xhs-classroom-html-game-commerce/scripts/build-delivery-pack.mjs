@@ -314,8 +314,25 @@ function splitTableRow(line) {
 function markdownToSimpleHtml(md, options = {}) {
   const baseDir = options.baseDir || process.cwd();
 
+  /**
+   * 提取标题末尾可选的显式锚点（如 `### 小节标题 {#custom-question}`）
+   * @param {string} rawHeading 去掉 `# ` 前缀后的原始标题文本
+   * @returns {{ text: string, idAttr: string }} 清洗后的标题文本与 HTML id 属性片段
+   */
+  const parseHeadingAnchor = (rawHeading) => {
+    const match = rawHeading.match(/\s*\{#([A-Za-z0-9_-]+)\}\s*$/);
+    if (!match) return { text: rawHeading, idAttr: "" };
+    // 仅允许安全字符作为锚点 id，避免破坏 HTML 结构
+    return {
+      text: rawHeading.slice(0, match.index).trim(),
+      idAttr: ` id="${match[1]}"`,
+    };
+  };
+
   const inlineFormat = (str) =>
     escapeHtml(str)
+      // 解析文档内部锚点跳转链接 `[显示文案](#anchor-id)`，供 PDF 点击跳转对应章节
+      .replace(/\[([^\]]+)\]\(#([A-Za-z0-9_-]+)\)/g, '<a class="doc-anchor-link" href="#$2">$1</a>')
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/\*([^*]+)\*/g, "<em>$1</em>");
@@ -411,13 +428,16 @@ function markdownToSimpleHtml(md, options = {}) {
       out.push("<hr />");
     } else if (line.startsWith("### ")) {
       closeLists();
-      out.push(`<h3>${inlineFormat(line.slice(4))}</h3>`);
+      const { text, idAttr } = parseHeadingAnchor(line.slice(4));
+      out.push(`<h3${idAttr}>${inlineFormat(text)}</h3>`);
     } else if (line.startsWith("## ")) {
       closeLists();
-      out.push(`<h2>${inlineFormat(line.slice(3))}</h2>`);
+      const { text, idAttr } = parseHeadingAnchor(line.slice(3));
+      out.push(`<h2${idAttr}>${inlineFormat(text)}</h2>`);
     } else if (line.startsWith("# ")) {
       closeLists();
-      out.push(`<h1 class="doc-h1">${inlineFormat(line.slice(2))}</h1>`);
+      const { text, idAttr } = parseHeadingAnchor(line.slice(2));
+      out.push(`<h1 class="doc-h1"${idAttr}>${inlineFormat(text)}</h1>`);
     } else if (line.startsWith("> ")) {
       closeLists();
       out.push(`<blockquote>${inlineFormat(line.slice(2))}</blockquote>`);
@@ -491,8 +511,13 @@ function buildDefaultManualMarkdown({ name, browsers, screenTip }) {
 
 /**
  * 生成纯文本速览文件（防止学校老电脑没有 PDF 阅读器；不写死版本号，便于升版免改）
+ * @param {{name:string, browsers:string, screenTip:string, mainFileLabel?:string}} params 速览文案参数
  */
-function buildQuickStartTxt({ name, browsers, screenTip }) {
+function buildQuickStartTxt({ name, browsers, screenTip, mainFileLabel }) {
+  // 未指定自定义文件名时沿用通用防呆描述
+  const fileTip = mainFileLabel
+    ? `「${mainFileLabel}」文件`
+    : "「01-【下载后浏览器打开】」开头的 .html 文件";
   return [
     `《${name}》打开前必看（课堂玩点啥）`,
     "==========================================",
@@ -501,7 +526,7 @@ function buildQuickStartTxt({ name, browsers, screenTip }) {
     "请先将文件下载到电脑本地，再用浏览器打开，网盘预览可能无法正常运行交互！",
     "",
     "【三步快速上手】",
-    "1. 下载到本地：将文件夹内「01-【下载后浏览器打开】」开头的 .html 文件下载保存到电脑桌面、D盘或 U 盘；",
+    `1. 下载到本地：将文件夹内${fileTip}下载保存到电脑桌面、D盘或 U 盘；`,
     `2. 浏览器打开：右键该文件 -> 打开方式 -> 选择 ${browsers}；`,
     "3. 全屏上课：点击页面全屏按钮，或按键盘 F11（部分笔记本 Fn+F11）进入全屏。",
     "",
@@ -528,6 +553,7 @@ function buildQuickStartTxt({ name, browsers, screenTip }) {
  */
 async function exportManualPdf({
   productName,
+  mainFileLabel,
   manualMd,
   manualBaseDir,
   destPdfPath,
@@ -549,6 +575,7 @@ async function exportManualPdf({
 
     const payload = JSON.stringify({
       productName,
+      mainFileLabel: mainFileLabel || "",
       bodyHtml: manualBodyHtml,
     });
     await session.evaluate(`window.renderManual(${payload})`);
@@ -618,8 +645,11 @@ async function main() {
     const destPdfPath = path.resolve(String(args["pdf-out"]));
     const previewPngPath = args["preview-png"] ? path.resolve(String(args["preview-png"])) : undefined;
 
+    const mainFileLabel = args["main-file"] ? String(args["main-file"]).trim() : "";
+
     await exportManualPdf({
       productName,
+      mainFileLabel,
       manualMd,
       manualBaseDir,
       destPdfPath,
@@ -677,6 +707,12 @@ async function main() {
   const deliverFileName = args["deliver-filename"]
     ? sanitizeName(args["deliver-filename"])
     : `01-【下载后浏览器打开】${productName}.html`;
+  // 说明书页眉与 TXT 速览主文件描述：优先使用 --main-file，其次若显式指定了 --deliver-filename 则同步展示该文件名
+  const mainFileLabel = args["main-file"]
+    ? String(args["main-file"]).trim()
+    : args["deliver-filename"]
+      ? deliverFileName
+      : "";
   const browsers = String(args.browsers || "Edge / Chrome（谷歌）等电脑浏览器");
   const screenTip = String(
     args["screen-tip"] || "适合在教室多媒体一体机（如希沃白板等 Windows 教学大屏）、讲台电脑外接投影或个人电脑上横屏全屏使用，画面更清晰宽敞。"
@@ -698,7 +734,7 @@ async function main() {
   const destTxtPath = path.join(packDir, txtFileName);
   fs.writeFileSync(
     destTxtPath,
-    buildQuickStartTxt({ name: productName, browsers, screenTip }),
+    buildQuickStartTxt({ name: productName, browsers, screenTip, mainFileLabel }),
     "utf8"
   );
 
@@ -718,6 +754,7 @@ async function main() {
 
   await exportManualPdf({
     productName,
+    mainFileLabel,
     manualMd,
     manualBaseDir,
     destPdfPath,

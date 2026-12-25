@@ -41,11 +41,12 @@ description: >-
 | :--- | :--- | :--- |
 | **建 / 更新产品档案（`product-brief.md`）** | 审计离线 HTML 与测试记录，区分已确认/待验证/不支持，写入双仓路径与版本号 | [product-brief-template.md](./references/product-brief-template.md) + [01-user-review-and-production.md](./references/01-user-review-and-production.md) |
 | **代码仓升级 / 双仓版本同步** | 归档新版 HTML 至 `products/<slug>/builds/`，重测更新档案，按影响面增量同步截图/商详/交付包 | [01-user-review-and-production.md](./references/01-user-review-and-production.md) + [03-delivery-aftersales-compliance.md](./references/03-delivery-aftersales-compliance.md)（图文变动再读 `05`/`06`） |
-| **产品体验评审 / 上架前核查** | 执行双视角 6 问体检 + 5 条上架硬拦截清单检查（任一硬拦截项未过不得上架） | [01-user-review-and-production.md](./references/01-user-review-and-production.md) |
-| **商品估价 / 小红书竞品定价建议** | 读 `product-brief.md`；有竞品样本做去噪对标，无样本仅给 L1～L4 初估 + 搜词清单 | [04-pricing-competitor-review.md](./references/04-pricing-competitor-review.md) |
-| **创建小红书商品 / 生成商品发布包** | 读 `product-brief.md`；输出后台四件套（商品名/商详/商品图/自动发货），同步存档 `product-listing.md` | [06-product-creation-template.md](./references/06-product-creation-template.md) + [05-brand-guidelines.md](./references/05-brand-guidelines.md)（需提炼卖点或顺带写首篇笔记时再读 `02`） |
-| **制作商品图 / 笔记封面（配图方案或成品图）** | 读 `product-brief.md`；先定交付形态（方案/成品）与图类（首图/副图/封面/分享图），单一视觉文档直达 | [05-brand-guidelines.md](./references/05-brand-guidelines.md) |
-| **写一篇小红书笔记** | 读 `product-brief.md` 与全账号总台账 `account/publish-log.md`；整套笔记按「一篇一目录」存档并追记台账 | [02-packaging-and-promotion.md](./references/02-packaging-and-promotion.md)（需同步合成封面成品图时再读 `05`） |
+| **产品体验评审 / 上架前核查** | 执行双视角 6 问体检 + 5 条上架硬拦截清单检查（任一硬拦截项未过不得上架），结合学段偏好与买单力输出迭代建议 | [01-user-review-and-production.md](./references/01-user-review-and-production.md) + [07-audience-insights-and-value-mining.md](./references/07-audience-insights-and-value-mining.md) |
+| **提炼产品亮点 / 买单力与学段画风诊断** | 读 `product-brief.md`；按分学段学生偏好、教师买单 6 触发器与三层漏斗提炼前台钩子 vs 后台成交卖点 | [07-audience-insights-and-value-mining.md](./references/07-audience-insights-and-value-mining.md)（需写文案或定视觉再按需读 `02` / `05`） |
+| **商品估价 / 小红书竞品定价建议** | 读 `product-brief.md`；有竞品样本做去噪对标，无样本仅给 L1～L4 初估 + 搜词清单 | [04-pricing-competitor-review.md](./references/04-pricing-competitor-review.md)（评估溢价锚点时可加读 `07`） |
+| **创建小红书商品 / 生成商品发布包** | 读 `product-brief.md`；输出后台四件套（商品名/商详/商品图/自动发货），同步存档 `product-listing.md` | [06-product-creation-template.md](./references/06-product-creation-template.md) + [05-brand-guidelines.md](./references/05-brand-guidelines.md)（需深挖卖点或顺带写首篇笔记时再读 `07` / `02`） |
+| **制作商品图 / 笔记封面（配图方案或成品图）** | 读 `product-brief.md`；先定交付形态（方案/成品）、目标学段画风与高光热态截图，单一视觉文档直达 | [05-brand-guidelines.md](./references/05-brand-guidelines.md)（需核对分学段画风偏好时可加读 `07`） |
+| **写一篇小红书笔记** | 读 `product-brief.md` 与全账号总台账 `account/publish-log.md`；整套笔记按「一篇一目录」存档并追记台账 | [02-packaging-and-promotion.md](./references/02-packaging-and-promotion.md)（需先提炼 L1/L2 钩子读 `07`，需同步合成封面成品图读 `05`） |
 | **策划周期选题与发帖排期** | 读 `account/publish-log.md` 与 `product-brief.md`；按周频与 3-4-3 挂链矩阵输出排期表 | [02-packaging-and-promotion.md](./references/02-packaging-and-promotion.md) |
 | **网盘交付包 / 说明书 / 客服答疑 / 合规售后** | 读 `product-brief.md` 第 3、5 节；生成交付包/PDF 说明书或合规回复教师咨询 | [03-delivery-aftersales-compliance.md](./references/03-delivery-aftersales-compliance.md) |
 | **数据复盘 / 汇总教师反馈** | 仅基于真实数据，区分事实与推测（样本不足直说“暂时无法判断”）；反馈归类并输出迭代优先级 | [04-pricing-competitor-review.md](./references/04-pricing-competitor-review.md) |
@@ -71,6 +72,6 @@ description: >-
   - `scripts/capture-html.mjs`：离线 HTML 真实界面抓图、元素坐标测量与模板成品图合成（详细命令见 [05-brand-guidelines.md](./references/05-brand-guidelines.md) 第五节）。
   - `scripts/build-delivery-pack.mjs`：离线 HTML 体积/外链审计、网盘交付目录一键构建与图文说明书 PDF 生成（详细命令见 [03-delivery-aftersales-compliance.md](./references/03-delivery-aftersales-compliance.md) 第三部分）。
 - **复制 / 迁移 / 打包完整性清单（须全部与本文件同级存在）**：
-  - `references/`（7 份）：`product-brief-template.md`、`01-user-review-and-production.md`、`02-packaging-and-promotion.md`、`03-delivery-aftersales-compliance.md`、`04-pricing-competitor-review.md`、`05-brand-guidelines.md`、`06-product-creation-template.md`
+  - `references/`（8 份）：`product-brief-template.md`、`01-user-review-and-production.md`、`02-packaging-and-promotion.md`、`03-delivery-aftersales-compliance.md`、`04-pricing-competitor-review.md`、`05-brand-guidelines.md`、`06-product-creation-template.md`、`07-audience-insights-and-value-mining.md`
   - `assets/`（14 份）：`avatar-ketangwandiansha.jpg`、`avatar-ketangwandiansha-transparent.png`、`bg-cover-compact-3x4.jpg`、`bg-detail-campus-3x4.jpg`、`bg-school-blackboard-3x4.jpg`、`bg-classroom-students-3x4.jpg`、`bg-classroom-podium-3x4.jpg`、`guide-open-html-windows.png`、`product-cover-template.html`、`product-detail-template.html`、`note-cover-template.html`、`classroom-scene-template.html`、`note-collage-template.html`、`manual-pdf-template.html`
   - `scripts/`（3 份）：`lib/cdp-browser.mjs`、`capture-html.mjs`、`build-delivery-pack.mjs`
